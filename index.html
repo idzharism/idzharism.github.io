@@ -7,7 +7,8 @@
 :root{color-scheme:dark;--ink:#eafaf6;--deep:#04181d;--coral:#ff7d61;--mint:#7af0c8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(#031419,#0e5a63);background-attachment:fixed;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-#c{position:fixed;z-index:-2;inset:0;width:100%;height:100%;display:block}
+#c{position:fixed;z-index:-2;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}#c.on{opacity:1}
+#ld{position:fixed;z-index:2;right:max(4vw,18px);bottom:18px;max-width:min(420px,60vw);margin:0;font-size:15px;color:#cfe8e6;text-shadow:0 1px 6px #04181d}#ld:empty{display:none}
 main,header,nav{position:relative;pointer-events:none}.p,nav a,button,a{pointer-events:auto}
 nav{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;gap:4px 20px;padding:10px max(4vw,18px)}
 nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;color:#fff;text-shadow:0 1px 10px #04181d,0 0 3px #04181d}nav a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -34,7 +35,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:20px 0 0}dt{f
 @media(max-width:760px){.h{align-items:flex-end;padding:54px 0 12px}.yr{font-size:34px;margin-bottom:8px}.p h2{font-size:22px}.now{margin-top:8px;font-size:17px}.p{padding:16px 18px}#n{font-size:64px}code{font-size:12px}.do button{padding:8px 12px;margin-bottom:6px}.do{margin-top:12px}#out{min-height:48px;margin-top:6px}.p{padding:20px}body{font-size:16px}nav{gap:4px 16px}ul{margin-top:12px}li{margin-bottom:6px}}
 @media(max-width:420px){dl{grid-template-columns:1fr;gap:12px}}
 </style></head><body>
-<canvas id="c" aria-hidden="true"></canvas>
+<canvas id="c" aria-hidden="true"></canvas><p id="ld" role="status">Building the city…</p>
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#tickets">Tickets</a><a href="#sql">SQL</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <header id="top" data-s><div class="p"><h1>Idzhari Syaeful Ma’mun</h1><p>IT Application Support Analyst in Tangerang, Banten. I help people and fix the systems they work with. Scroll to watch me do it.</p><button id="pw">Cut the power</button></div></header>
 <main>
@@ -70,7 +71,13 @@ const power=v=>{S.power=v;S.flip=S.dirty=1;$('pw').textContent=v?'Cut the power'
 
 function scene(){
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),C=h=>new T.Color(h),cv=$('c');
-let gl;try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch{$('pw').hidden=true;return}
+// if the first try fails or draws only black, reload once with lighter graphics settings, then fall back to text
+let safe=null;try{safe=sessionStorage.getItem('safe')}catch{}
+let gl;const fail=why=>{if(S.dead)return;S.dead=1;if(!safe){let ok=0;try{sessionStorage.setItem('safe','1');ok=1}catch{}if(ok){location.reload();return}}cv.className='';$('pw').hidden=true;$('ld').textContent='The 3D city could not start here ('+why+'). You can still read everything.'};
+try{gl=new T.WebGLRenderer(safe?{canvas:cv,antialias:false}:{canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){fail('no WebGL');return}
+gl.debug.checkShaderErrors=false;
+const gpu=()=>{try{const g=gl.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)).slice(0,90)}catch{return'unknown GPU'}};
+const blank=()=>{const g=gl.getContext(),b=new Uint8Array(4);for(const[x,y]of[[.5,.5],[.5,.95],[.1,.8],[.9,.8],[.9,.1]]){g.readPixels(Math.floor(g.drawingBufferWidth*x),Math.floor(g.drawingBufferHeight*y),1,1,g.RGBA,g.UNSIGNED_BYTE,b);if(b[0]+b[1]+b[2]>6)return false}return true};
 gl.outputEncoding=T.LinearEncoding;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.5,900);
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -282,8 +289,8 @@ const m2={x:0,y:0},ms={x:0,y:0};
 addEventListener('pointermove',e=>{m2.x=e.clientX/W-.5;m2.y=e.clientY/H-.5});
 const ray=new T.Raycaster(),pl=new T.Plane(V(0,1,0),0);
 addEventListener('click',e=>{if(e.target.closest('.p,nav,button,a')&&!e.target.closest('header'))return;if(e.target.closest('button,a'))return;ray.setFromCamera({x:e.clientX/W*2-1,y:1-e.clientY/H*2},cam);const h=V(0,0,0);if(!ray.ray.intersectPlane(pl,h)||h.distanceTo(cam.position)>260)h.copy(cam.position).addScaledVector(ray.ray.direction,70);U.pul.value.set(h.x,h.z,0,1)});
-let s=S.p,last=0,slow=0,fr=0,dead=false;const Ls=SC.map((_,i)=>S.L[i]||0);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;cv.style.display='none'});
+let s=S.p,last=0,slow=0,fr=0;const Ls=SC.map((_,i)=>S.L[i]||0);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('graphics reset, '+gpu())});
 function draw(dt){
  t+=calm?0:dt;s+=(S.p-s)*(calm?1:1-Math.exp(-dt*4.5));if(Math.abs(S.p-s)<.0005)s=S.p;
  if(!S.power&&S.p>.3)power(1);
@@ -301,10 +308,11 @@ function draw(dt){
  const lit=cl(wv,0,14)*(wv<26?(Math.sin(wv*5)>-.2?1:.25):1);sign.visible=mir.visible=s<1.5;
  for(const m of lay){const d=m.userData,front=d===1;m.material.color.setRGB(...(front?[.12+.88*lit,.2+.42*lit+.05,.24+.2*lit]:[.05+.5*lit*(.35+d*.5),.1+.08*lit*d,.12+.05*lit]))}
  gl.render(sc,cam)}
-function loop(n){if(dead)return;requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||.016);const raw=n-last;last=n;if(calm&&fr>5&&!S.dirty)return;S.dirty=0;draw(dt);
+function loop(n){if(S.dead)return;requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||.016);const raw=n-last;last=n;if(calm&&fr>5&&!S.dirty)return;S.dirty=0;try{draw(dt);if(fr==2){if(blank()){fail('black picture, '+gpu());return}cv.className='on';$('ld').textContent=''}}catch(e){fail(e.message);return}
  fr++;if(fr>30&&raw<200){slow+=raw>26?1:-.5;slow=Math.max(0,slow);if(slow>30&&dpr>.8){dpr=Math.max(.8,dpr*.8);slow=0;size()}}}
-const go=()=>{mk();story();size();requestAnimationFrame(loop)};
+let went=0;const go=()=>{if(went++)return;setTimeout(()=>{try{mk();story();size();requestAnimationFrame(loop)}catch(e){fail(e.message)}},30)};
 Promise.race([Promise.all([document.fonts.load('900 100px Unbounded','IDZHAR'),document.fonts.load('600 100px Unbounded','Rp1'),document.fonts.load('600 60px Figtree','Ab')]),new Promise(r=>setTimeout(r,2500))]).then(go,go);
 }
-if(self.THREE)scene();else $('pw').hidden=true;
+const none=()=>{$('pw').hidden=true;$('ld').textContent='The 3D city could not load. You can still read everything.'};
+if(self.THREE)scene();else{const e=document.createElement('script');e.src='https://unpkg.com/three@0.147.0/build/three.min.js';e.onload=scene;e.onerror=none;document.head.append(e)}
 }</script></body></html>
