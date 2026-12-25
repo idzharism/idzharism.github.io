@@ -147,7 +147,7 @@ function sizeCanvas(ch) {
 
 /* ---------- progress ---------- */
 function progress(ch) {
-  if (!motion) return ch.name === 'tickets' ? 0 : 1;
+  if (!motion || ch.name === 'qa') return 1;
   const r = ch.el.getBoundingClientRect(), vh = innerHeight;
   if (ch.name === 'contact') return clamp((vh - r.top) / Math.min(r.height, vh));
   if (pinned) return clamp(-r.top / Math.max(1, r.height - ch.frame.offsetHeight));
@@ -189,7 +189,7 @@ function draw(ch, t) {
     letters.forEach((l, i) => l.classList.toggle('on', repair >= .999 || (repair > 0 && ch.letters[i] <= head)));
     return;
   }
-  if (ch.name === 'contact') { scene.custom(c); return; }
+  if (ch.name === 'contact' || ch.name === 'qa') { scene.custom(c); return; }
 
   if (!motion && scene.frames) {
     const cols = ch.cols || 1, rows = Math.ceil(scene.frames.length / cols);
@@ -227,8 +227,8 @@ function words(ch) {
     li.classList.toggle('lit', motion && ch.p >= a && ch.p < b);
   });
   if (ch.name === 'tickets') {
-    const left = String(ch.scene.left(ch.p));
-    if (count.textContent !== left) count.textContent = left;
+    const solved = String(80 - ch.scene.left(ch.p));
+    if (count.textContent !== solved) count.textContent = solved;
   }
   if (ch.name === 'lights') {
     const n = ch.scene.count(ch.p);
@@ -286,8 +286,9 @@ function navigation() {
   nav.classList.toggle('light', !under.pal.dark);
   if (middle !== current) {
     current = middle;
+    const active = middle.el.dataset.nav || middle.el.id;
     links.forEach((a, id) => {
-      if (id === middle.el.id) {
+      if (id === active) {
         a.setAttribute('aria-current', 'true');
         rail.scrollTo({ left: a.offsetLeft - rail.offsetLeft - rail.clientWidth / 2 + a.offsetWidth / 2, behavior: motion ? 'smooth' : 'auto' });
       } else a.removeAttribute('aria-current');

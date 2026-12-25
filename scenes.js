@@ -528,7 +528,7 @@ SCENES.queue = {
   }
 };
 
-/* 6. tickets: the number is exactly the tickets still on the wall */
+/* 6. tickets: the number is exactly the tickets ticked off on the wall */
 SCENES.tickets = {
   residual: 1.2,
   repairedBy: p => smooth(p, .86, .9),
@@ -777,16 +777,16 @@ SCENES.invoice = {
 SCENES.lights = {
   residual: 0.4,
   repairedBy: () => 1,
-  count: p => (p < .06 ? 0 : Math.min(6, Math.floor((p - .06) / .12) + 1)),
+  count: p => (p < .06 ? 0 : Math.min(7, Math.floor((p - .06) / .12) + 1)),
   art(c, p, area) {
     const { ctx, pal } = c;
     const tall = area.h > area.w;
     const pts = c.rows && tall
       ? c.rows.map(y => [area.x + area.w / 2, y])
-      : Array.from({ length: 6 }, (_, i) => [area.x + area.w * (i + .5) / 6, area.y + area.h / 2]);
+      : Array.from({ length: 7 }, (_, i) => [area.x + area.w * (i + .5) / 7, area.y + area.h / 2]);
     const R = tall ? 17 : Math.min(17, area.w / 17);
     const lit = i => smooth(p, .06 + i * .12, .1 + i * .12);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = Math.sign(bx - ax) * R, dy = Math.sign(by - ay) * R;
       const seg2 = [[ax + dx, ay + dy], [bx - dx, by - dy]];
       ctx.strokeStyle = pal.faint; ctx.lineWidth = 2; ctx.stroke(trace(seg2, {}));
@@ -805,11 +805,18 @@ SCENES.lights = {
       ctx.strokeStyle = k > .5 ? '#0a0b0d' : pal.soft; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
       ctx.beginPath(); ctx.moveTo(x - R * .45, y + R * .2); ctx.lineTo(x - R * .2, y - R * .3); ctx.lineTo(x, y + R * .15); ctx.lineTo(x + R * .2, y - R * .3); ctx.lineTo(x + R * .45, y + R * .2); ctx.stroke();
     });
-    const first = pts[0], last = pts[5];
+    const first = pts[0], last = pts[6];
     return tall
       ? { in: [first[0], first[1] - R], out: [last[0], last[1] + R], tone: 'ok', above: true }
       : { in: [last[0] + R, last[1]], out: [last[0] + R, last[1]], tone: 'ok' };
   }
+};
+
+/* QA sample: a page to read, so the line only passes by */
+SCENES.qa = {
+  residual: 0,
+  repairedBy: () => 1,
+  custom({ ctx, pal, gx, H }) { line(ctx, pal, [[gx, 0], [gx, H]], 'ok', { amp: 0 }); }
 };
 
 /* 10. contact: the signal, perfectly steady */

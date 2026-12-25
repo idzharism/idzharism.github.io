@@ -15,10 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Cpath d='M3 17h7l3-8 5 15 4-10 2 3h5' fill='none' stroke='%23c8ff45' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="scenes.js" defer></script>
-<script src="main.js" defer></script>
+<script src="scenes.js?v=5" defer></script>
+<script src="main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,14 +26,11 @@
 <nav id="nav" class="nav dark" aria-label="Sections">
   <a class="me" href="#top">Idzhari</a>
   <div class="rail" id="rail">
-    <a href="#y2025">2025</a>
+    <a href="#y2025">Experience</a>
     <a href="#tickets">Tickets</a>
-    <a href="#case">Real case</a>
-    <a href="#sql">SQL</a>
+    <a href="#sql">SQL demo</a>
     <a href="#skills">Skills</a>
-    <a href="#y2024">2024</a>
-    <a href="#y2023">2023</a>
-    <a href="#work">2019</a>
+    <a href="#work">Education</a>
   </div>
   <a class="go" href="#contact">Contact</a>
   <span class="meter" aria-hidden="true"><i id="meter"></i></span>
@@ -98,15 +95,15 @@
   <div class="frame">
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="copy">
-      <p class="count" id="count">80</p>
-      <h2>tickets left this month</h2>
+      <h2>Up to 80 tickets in a busy month</h2>
+      <p class="tally"><span class="count" id="count">80</span> of 80 solved</p>
       <p class="lede">I resolve 50 to 80 helpdesk tickets in an average month, each within a <span class="nb">2-working-day</span> SLA, the promised time to solve it. A ticket is one person asking for help. This is what a busy month looks like.</p>
     </div>
     <div class="art" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="ch dark" id="case" data-scene="month" style="--len:2.1">
+<section class="ch dark" id="case" data-scene="month" data-nav="y2025" style="--len:2.1">
   <div class="frame">
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="copy">
@@ -159,6 +156,7 @@
         <div><dt>SQL and databases</dt><dd>PostgreSQL and DBeaver</dd></div>
         <div><dt>Access management</dt><dd>User rights, set and monitored</dd></div>
         <div><dt>Troubleshooting</dt><dd>Application, data and access issues</dd></div>
+        <div><dt>Software testing</dt><dd>Test plans, test cases, UAT and bug reporting</dd></div>
         <div><dt>Documentation</dt><dd>Incident reports and MS Office</dd></div>
       </dl>
       <p class="soft">Clear communication, teamwork, and calm under pressure.</p>
@@ -166,7 +164,7 @@
   </div>
 </section>
 
-<section class="ch light job" id="y2024" data-scene="doors" style="--len:2.4">
+<section class="ch light job" id="y2024" data-scene="doors" data-nav="y2025" style="--len:2.4">
   <div class="frame">
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="copy">
@@ -197,7 +195,7 @@
   </div>
 </section>
 
-<section class="ch dark job" id="y2023" data-scene="lift" style="--len:2.6">
+<section class="ch dark job" id="y2023" data-scene="lift" data-nav="y2025" style="--len:2.6">
   <div class="frame">
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="copy">
@@ -222,6 +220,70 @@
           <li>Reviewed code against HTML, CSS and JavaScript standards.</li>
         </ul>
       </details>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch light qa" id="qa" data-scene="qa" data-nav="y2025">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h2>QA sample</h2>
+      <p class="lede">Five test cases and one bug report for an invoice form.</p>
+      <p class="tag">Sample with made-up data</p>
+      <table>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Steps</th><th scope="col">Expected result</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">TC-01</th>
+            <td data-label="Scenario">Save an invoice with valid data</td>
+            <td data-label="Steps"><ol><li>Open the new invoice form</li><li>Enter customer “Sample Customer”, quantity 2, unit price Rp500.000</li><li>Press Save</li></ol></td>
+            <td data-label="Expected result">The invoice is saved with a total of Rp1.000.000</td>
+            <td data-label="Status"><b class="pass">Pass</b></td>
+          </tr>
+          <tr>
+            <th scope="row">TC-02</th>
+            <td data-label="Scenario">Leave a required field empty</td>
+            <td data-label="Steps"><ol><li>Open the new invoice form</li><li>Fill in everything except the customer</li><li>Press Save</li></ol></td>
+            <td data-label="Expected result">The invoice is not saved, and the form says the customer is required</td>
+            <td data-label="Status"><b class="pass">Pass</b></td>
+          </tr>
+          <tr>
+            <th scope="row">TC-03</th>
+            <td data-label="Scenario">Enter a negative quantity</td>
+            <td data-label="Steps"><ol><li>Open the new invoice form</li><li>Enter quantity -1</li><li>Press Save</li></ol></td>
+            <td data-label="Expected result">The invoice is not saved, and the form asks for a quantity of 1 or more</td>
+            <td data-label="Status"><b class="pass">Pass</b></td>
+          </tr>
+          <tr>
+            <th scope="row">TC-04</th>
+            <td data-label="Scenario">Change the quantity after the total appears</td>
+            <td data-label="Steps"><ol><li>Open the new invoice form</li><li>Enter quantity 2, unit price Rp500.000</li><li>Check that the total is Rp1.000.000</li><li>Change the quantity to 3</li></ol></td>
+            <td data-label="Expected result">The total changes to Rp1.500.000</td>
+            <td data-label="Status"><b class="fail">Fail</b></td>
+          </tr>
+          <tr>
+            <th scope="row">TC-05</th>
+            <td data-label="Scenario">Press Save twice in a row</td>
+            <td data-label="Steps"><ol><li>Fill in the form with valid data</li><li>Press Save twice, quickly</li></ol></td>
+            <td data-label="Expected result">Only one invoice is created</td>
+            <td data-label="Status"><b class="pass">Pass</b></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bug">
+        <h3>Bug report from TC-04</h3>
+        <dl>
+          <div><dt>Title</dt><dd>Invoice total does not update when the quantity is changed</dd></div>
+          <div><dt>Steps to reproduce</dt><dd><ol><li>Open the new invoice form</li><li>Enter quantity 2, unit price Rp500.000</li><li>Change the quantity to 3</li></ol></dd></div>
+          <div><dt>Expected</dt><dd>The total changes to Rp1.500.000</dd></div>
+          <div><dt>Actual</dt><dd>The total stays at Rp1.000.000</dd></div>
+          <div><dt>Severity</dt><dd>High. The customer would be billed the wrong amount.</dd></div>
+        </dl>
+      </div>
     </div>
     <div class="art" aria-hidden="true"></div>
   </div>
