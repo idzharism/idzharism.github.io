@@ -1,0 +1,276 @@
+/* Signal: one line, two states. Orange means something is broken, lime means it is fixed. */
+@font-face {
+  font-family: "Schibsted";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --night: #0a0b0d;
+  --paper: #f3f1ea;
+  --lime: #c8ff45;
+  --amber: #ffae2b;
+  --pad: clamp(18px, 4.6vw, 88px);
+  --nav: 56px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.motion { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: #f3f1ea;
+  font: 400 17px/1.5 "Schibsted", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* chapters */
+.dark { --bg: var(--night); --ink: #f3f1ea; --soft: #a9adb6; --mark: var(--lime); --warn: var(--amber); --rule: rgba(243, 241, 234, .18); --btn: var(--lime); --btn-ink: #0a0b0d; }
+.light { --bg: var(--paper); --ink: #0e0f12; --soft: #53565e; --mark: #456100; --warn: #8a4a00; --rule: rgba(14, 15, 18, .16); --btn: #0e0f12; --btn-ink: #f3f1ea; }
+.ch { position: relative; background: var(--bg); color: var(--ink); scroll-margin-top: 0; }
+.frame { position: relative; padding: calc(var(--nav) + 48px) var(--pad) 56px; }
+.stage { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.js .stage { display: block; }
+.art { display: none; }
+.js .art { display: block; }
+.copy { position: relative; z-index: 1; }
+
+h1, h2 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(54px, 12.2vw, 184px); font-weight: 800; line-height: .92; letter-spacing: -.05em; }
+h2 { font-size: clamp(34px, min(4.5vw, 7.6vh), 76px); font-weight: 750; line-height: 1.01; letter-spacing: -.038em; }
+p { margin: 14px 0 0; }
+.nb { white-space: nowrap; }
+.year { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: .08em; color: var(--mark); }
+.year::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+.where { color: var(--soft); margin-top: 16px; }
+.lede { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.38; letter-spacing: -.012em; max-width: 30em; }
+.note { font-size: 14px; color: var(--soft); }
+.facts { list-style: none; margin: 16px 0 0; padding: 0; color: var(--ink); font-size: 18px; line-height: 1.42; max-width: 32em; }
+.facts li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--mark); transition: background-color .2s, transform .2s; transform-origin: left; }
+.facts li.lit { color: var(--ink); }
+.facts li.lit::before { background: var(--mark); transform: scaleX(1.25); }
+details { margin-top: 4px; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 600; list-style: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--rule); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--mark); }
+details[open] summary::after { content: "–"; }
+details .facts { margin-top: 6px; }
+
+.steps { margin: 22px 0 4px; padding-left: 1.3em; color: var(--mark); font-size: clamp(20px, 2.05vw, 31px); font-weight: 700; line-height: 1.18; letter-spacing: -.022em; }
+.steps li[data-tone="bad"] { color: var(--warn); }
+
+/* buttons */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 26px; }
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--btn); color: var(--btn-ink); font: 650 16px/1 "Schibsted", system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s; }
+.b:hover { transform: translateY(-2px); }
+.b.o { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: 500 16px "Schibsted", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.quiet[hidden] { display: none; }
+:focus-visible { outline: 3px solid var(--mark, var(--lime)); outline-offset: 3px; border-radius: 4px; }
+.b:focus-visible { border-radius: 99px; }
+.skip { position: fixed; z-index: 9; left: 8px; top: -80px; padding: 10px 14px; background: var(--paper); color: var(--night); border-radius: 8px; }
+.skip:focus { top: 8px; }
+
+/* navigation */
+.nav { position: fixed; z-index: 5; inset: 0 0 auto 0; height: var(--nav); display: flex; align-items: center; gap: 24px; padding: 0 var(--pad); background: var(--bg); color: var(--ink); }
+.nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--soft); }
+.nav a:hover { color: var(--ink); }
+.nav .me { font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.rail { flex: 1; display: flex; justify-content: safe center; gap: 26px; overflow-x: auto; scrollbar-width: none; padding: 0 4px; }
+.rail::-webkit-scrollbar { display: none; }
+.rail a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--mark); }
+.nav .go { min-height: 34px; height: 34px; padding: 0 16px; border-radius: 99px; background: var(--btn); color: var(--btn-ink); font-weight: 650; }
+.nav .go:hover { color: var(--btn-ink); }
+.meter { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--rule) 0 14px, transparent 14px 22px); }
+.meter i { position: absolute; inset: 0; background: var(--mark); transform-origin: 0 0; transform: scaleX(0); }
+
+/* hero */
+.hero .copy { text-align: center; }
+.hero h1 { max-width: 7.6em; margin: 0 auto; }
+.hero h1 .l { display: inline-block; white-space: pre; }
+.hero h1 .w { display: inline-block; white-space: nowrap; }
+.pinned .hero h1 .l { color: #7d828c; transition: color .25s; }
+.pinned .hero h1 .l.on { color: var(--ink); }
+.hero h1 { font-size: clamp(54px, min(10.4vw, 17vh), 160px); }
+.hero .art { height: clamp(46px, 9vh, 96px); }
+.hero .role { margin: 0; font-size: clamp(21px, 2.4vw, 36px); font-weight: 650; letter-spacing: -.022em; line-height: 1.2; }
+.hero .intro { max-width: 33em; margin: 14px auto 0; color: var(--soft); font-size: clamp(16px, 1.35vw, 20px); text-wrap: balance; }
+.hero .btns { justify-content: center; }
+.proof { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 860px; margin: 28px auto 0; padding: 0; color: var(--soft); font-size: 16px; line-height: 1.35; }
+.proof li { padding: 0 22px; }
+.proof li + li { border-left: 1px solid var(--rule); }
+.proof b { display: block; margin-bottom: 4px; color: var(--ink); font-size: clamp(20px, 2.1vw, 32px); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+.hero .frame { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+
+/* tickets */
+.count { margin: 0; font-size: clamp(120px, min(19vw, 32vh), 300px); font-weight: 850; line-height: .82; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.tickets h2 { margin-top: 18px; font-size: clamp(30px, min(3.4vw, 6vh), 56px); }
+.tickets .lede { color: var(--soft); font-size: clamp(16px, 1.3vw, 19px); }
+
+/* SQL demo */
+.do { display: grid; gap: 8px; margin-top: 20px; max-width: 540px; }
+.do button { display: block; width: 100%; min-height: 48px; padding: 11px 16px; border: 1.5px solid var(--rule); border-radius: 14px; background: #fffefa; color: var(--ink); font: 650 16px/1.3 "Schibsted", system-ui, sans-serif; text-align: left; cursor: pointer; transition: transform .15s, background-color .2s; }
+.do button:hover { border-color: var(--ink); }
+.do button.ok { background: #e4ffa3; border-color: #456100; }
+.do code { display: block; margin-top: 3px; font: 400 13px/1.45 ui-monospace, Menlo, Consolas, monospace; color: #3f4249; overflow-wrap: anywhere; }
+.out { min-height: 3em; font-weight: 650; font-size: 18px; line-height: 1.4; max-width: 30em; }
+.out.stop { color: var(--warn); }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+/* skills */
+.skills .copy { max-width: 1240px; margin: 0 auto; }
+.skills dl { margin: 28px 0 0; }
+.skills dl > div { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--rule); }
+.skills dt { font-size: clamp(18px, 1.9vw, 28px); font-weight: 700; letter-spacing: -.022em; line-height: 1.2; }
+.skills dd { margin: 0; color: var(--soft); font-size: 16px; }
+.pinned .skills dt { color: #878c95; transition: color .2s; }
+.pinned .skills .on dt { color: var(--ink); }
+.skills .soft { margin-top: 20px; font-size: clamp(17px, 1.5vw, 22px); }
+
+/* contact */
+.contact .frame { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.contact .copy { text-align: center; }
+.contact h2 { max-width: 12em; margin: 0 auto; font-size: clamp(40px, min(7vw, 12vh), 112px); }
+.mail { display: inline-block; margin-top: 34px; color: var(--ink); font-size: clamp(25px, 5.4vw, 74px); font-weight: 750; letter-spacing: -.035em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.mail:hover { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 3px; }
+.contact .art { height: 56px; }
+.contact .btns { justify-content: center; margin-top: 8px; }
+.place { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); }
+
+/* ---------- with JavaScript: the stage beside the words ---------- */
+@media (min-width: 901px) {
+  .js .ch:not(.hero):not(.skills):not(.contact) .frame { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); column-gap: 3vw; align-items: center; }
+  .js .ch:not(.hero):not(.skills):not(.contact) .art { align-self: stretch; min-height: 520px; }
+  .js .skills .copy { display: grid; grid-template-columns: minmax(0, 40fr) 66px minmax(0, 54fr); column-gap: 2vw; grid-template-rows: auto auto; align-content: center; }
+  .js .skills h2 { grid-area: 1 / 1; align-self: end; font-size: clamp(44px, min(6vw, 11vh), 96px); }
+  .js .skills .soft { grid-area: 2 / 1; align-self: start; }
+  .js .skills .art { grid-area: 1 / 2 / 3 / 3; }
+  .js .skills dl { grid-area: 1 / 3 / 3 / 4; margin: 0; }
+  .js .skills dl > div { padding: clamp(12px, 2.4vh, 24px) 0; }
+  .pinned .skills .frame { display: flex; flex-direction: column; justify-content: center; }
+  .js .skills .copy { width: 100%; }
+}
+@media (max-width: 900px) {
+  .js .ch:not(.hero):not(.skills):not(.contact) .frame { display: flex; flex-direction: column; padding-top: calc(var(--nav) + 8px); padding-bottom: 28px; }
+  .js .ch:not(.hero):not(.skills):not(.contact) .art { order: -1; flex: none; height: min(88vw, 520px); margin-bottom: 8px; }
+}
+
+/* ---------- pinned: scroll plays the story ---------- */
+.pinned .ch:not(.contact) { height: calc(var(--len) * 100vh); height: calc(var(--len) * 100svh); }
+.pinned .ch:not(.contact) .frame { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; overflow: hidden; }
+.pinned .ch:not(.hero):not(.contact) .frame { padding-top: calc(var(--nav) + 12px); padding-bottom: 18px; }
+.pinned .job .copy, .pinned #case .copy, .pinned #sql .copy { max-height: 100%; overflow-y: auto; padding: 4px; margin: -4px; scrollbar-width: thin; }
+.pinned .steps { display: grid; padding: 0; list-style: none; min-height: 2.36em; }
+.pinned .steps li { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; }
+.pinned .steps li.on { opacity: 1; transform: none; }
+
+@media (min-width: 901px) and (max-height: 820px) {
+  .pinned .job h2 { font-size: clamp(30px, 6.4vh, 52px); }
+  .pinned .job .lede { font-size: 17px; margin-top: 10px; }
+  .pinned .job .where { margin-top: 10px; }
+  .pinned .steps { font-size: clamp(19px, 3.4vh, 26px); margin-top: 14px; }
+  .pinned .facts { font-size: 16px; margin-top: 10px; }
+  .pinned .facts li { margin-bottom: 5px; }
+  .proof { margin-top: 18px; }
+  .hero .btns { margin-top: 20px; }
+  .pinned #sql h2 { font-size: clamp(28px, 5.8vh, 46px); }
+  .pinned #sql .lede { font-size: 16px; margin-top: 10px; }
+  .pinned .do { margin-top: 12px; }
+  .pinned .do button { padding: 7px 14px; }
+  .pinned .out { margin-top: 10px; font-size: 16px; }
+}
+
+@media (max-width: 900px) {
+  body { font-size: 15px; }
+  h2 { font-size: clamp(28px, 7.8vw, 48px); }
+  h1 { font-size: clamp(54px, 17.5vw, 108px); }
+  .year { margin-bottom: 6px; font-size: 14px; }
+  .where { margin-top: 8px; }
+  .lede { font-size: 16px; margin-top: 10px; }
+  .steps { font-size: clamp(19px, 5.2vw, 28px); margin-top: 12px; }
+  .facts { font-size: 16px; margin-top: 8px; line-height: 1.36; }
+  .facts li { margin-bottom: 5px; }
+  .nav { gap: 14px; }
+  .rail { gap: 18px; justify-content: flex-start; padding-right: 24px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 30px), transparent); }
+  .count { font-size: clamp(88px, min(28vw, 17vh), 190px); }
+  .tickets h2 { margin-top: 8px; font-size: clamp(26px, 7vw, 42px); }
+  .tickets .lede { font-size: 15px; }
+  .do { margin-top: 12px; gap: 6px; }
+  .do button { padding: 7px 14px; min-height: 44px; font-size: 15px; }
+  .do code { font-size: 11.5px; line-height: 1.35; margin-top: 1px; }
+  .out { font-size: 15px; margin-top: 8px; }
+  .note { margin-top: 6px; font-size: 13px; }
+  .hero h1 { font-size: clamp(50px, min(16vw, 10.5vh), 108px); }
+  .hero .btns { margin-top: 22px; }
+  .proof { margin-top: 20px; font-size: 13px; }
+  .proof li { padding: 0 9px; }
+  .proof b { font-size: clamp(17px, 4.9vw, 30px); }
+  .skills dl { margin-top: 12px; }
+  .skills dl > div { grid-template-columns: 1fr; gap: 1px; padding: 8px 0; }
+  .skills dd { font-size: 14px; }
+  .skills .soft { margin-top: 10px; }
+  .js .skills .art { height: 74px; margin-top: 4px; }
+  .pinned .ch:not(.hero):not(.contact) .frame { padding-top: calc(var(--nav) + 4px); padding-bottom: 12px; }
+  .pinned .ch:not(.hero):not(.skills):not(.contact) .art { flex: 1 1 0; height: auto; min-height: 210px; margin-bottom: 6px; }
+  .pinned .ch:not(.skills) .copy { flex: 0 1 auto; }
+  .pinned .job .copy, .pinned #case .copy, .pinned #sql .copy { max-height: calc(100svh - var(--nav) - 232px); }
+  .pinned .steps { min-height: 2.36em; }
+  .pinned .job .copy:has(details[open]) { max-height: calc(100svh - var(--nav) - 122px); }
+  .pinned .job:has(details[open]):not(.hero):not(.skills):not(.contact) .art { min-height: 100px; }
+  .pinned .skills .frame { display: flex; flex-direction: column; justify-content: center; }
+  .pinned .skills .art { order: 0; }
+}
+
+/* opened list: the intro steps aside so every point is readable without scrolling inside the text */
+.pinned .job .copy:has(details[open]) :is(.lede, .steps) { display: none; }
+
+/* short phones */
+@media (max-width: 900px) and (max-height: 740px) {
+  .pinned h2 { font-size: clamp(24px, 6.6vw, 34px); }
+  .pinned .where { font-size: 13px; line-height: 1.35; }
+  .pinned .facts { font-size: 14.5px; line-height: 1.32; }
+  .pinned .lede { font-size: 14px; line-height: 1.35; margin-top: 6px; }
+  .pinned .steps { font-size: 18px; margin-top: 8px; }
+  .pinned summary { min-height: 36px; }
+  .pinned .ch:not(.hero):not(.skills):not(.contact) .art { min-height: 150px; }
+  .pinned .job .copy, .pinned #case .copy, .pinned #sql .copy { max-height: calc(100svh - var(--nav) - 170px); }
+  .pinned .job .copy:has(details[open]) { max-height: calc(100svh - var(--nav) - 102px); }
+  .pinned .job:has(details[open]):not(.hero):not(.skills):not(.contact) .art { min-height: 80px; }
+  .pinned .facts { margin-top: 4px; }
+  .pinned .facts li { margin-bottom: 2px; }
+  .pinned .hero h1 { font-size: 52px; }
+  .pinned .do button { min-height: 40px; padding: 4px 12px; }
+  .pinned .do code { font-size: 10.5px; }
+  .pinned .skills dd { display: none; }
+}
+
+/* phone held sideways: not pinned, so keep each picture within one screen */
+@media (max-height: 500px) {
+  html.motion .ch:not(.hero):not(.skills):not(.contact) .art { height: 80vh; height: 80svh; min-height: 0; }
+}
+
+/* step captions read as an ordinary list when nothing is pinned */
+html:not(.pinned) .steps { font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -.01em; line-height: 1.35; }
+
+/* without JavaScript: no dead buttons */
+html:not(.js) #copy { display: none; }
+html:not(.js) .do button { pointer-events: none; cursor: default; }
+
+@media (max-width: 420px) {
+  .nav { padding: 0 14px; gap: 10px; }
+  .nav .go { padding: 0 13px; }
+}
+
+/* reduced motion: everything laid out, nothing moving */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .nav, .stage, .art { display: none !important; }
+}

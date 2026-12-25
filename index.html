@@ -1,343 +1,261 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Idzhari Syaeful Ma'mun</title>
-<meta name="claude:search" content="Immersive 3D portfolio and CV of an IT application support analyst. A small blocky character in an orange jacket fixes things across a 3D city as you scroll from night to sunrise: a stuck lift, locked doors, a slow system, a tower of 80 tickets, three jobs juggled in one month and an invoice with one zero too many. Visitors can click through the invoice fix step by step. Also called an interactive resume or WebGL scrollytelling site.">
-<meta name="description" content="IT Application Support Analyst in Tangerang, Banten. Walk through a small 3D city and watch how I fix things.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://idzharism.github.io/"><meta property="og:title" content="Idzhari Syaeful Ma’mun, IT Application Support Analyst"><meta property="og:description" content="IT Application Support Analyst in Tangerang, Banten. Walk through a small 3D city and watch how I fix things."><meta property="og:image" content="https://idzharism.github.io/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e5a63'/%3E%3Cpath d='M8 26h16v6H8z' fill='%23ff8a4c'/%3E%3Cpath d='M8 9h16v15H8z' fill='%23dba277'/%3E%3Cpath d='M7 5h18v7H7z' fill='%231d1412'/%3E%3Cpath d='M12 15h2v3h-2zM18 15h2v3h-2z' fill='%231d1412'/%3E%3Cpath d='M12 20q4 3 8 0' stroke='%231d1412' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@600;900&display=swap">
-<style>
-:root{color-scheme:dark;--ink:#eafaf6;--deep:#04181d;--coral:#ff7d61;--mint:#7af0c8}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(#031419,#0e5a63);background-attachment:fixed;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-#c{position:fixed;z-index:-2;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}#c.on{opacity:1}
-#ld{position:fixed;z-index:2;right:max(4vw,18px);bottom:18px;max-width:min(420px,60vw);margin:0;font-size:15px;color:#cfe8e6;text-shadow:0 1px 6px #04181d}#ld:empty{display:none}
-main,header,nav{position:relative;pointer-events:none}.p,nav a,button,a{pointer-events:auto}
-nav{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:20px;height:56px;padding:0 max(4vw,18px);background:rgba(4,24,29,.94);pointer-events:auto}
-nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;color:#b5d8d5}nav a:hover{color:#fff}
-nav .me{font:600 15px Unbounded,sans-serif;color:#fff}.rail{flex:1;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.rail a{border-block:3px solid transparent}.rail a[aria-current]{color:var(--mint);border-bottom-color:var(--mint)}
-nav .go{min-height:38px;padding:0 16px;border-radius:4px;background:var(--coral);color:var(--deep);min-height:44px;display:inline-flex;align-items:center}nav .go:hover{background:var(--mint);color:var(--deep)}
-#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--coral);transform-origin:0 0;transform:scaleX(0)}
-section{height:var(--h,160vh);padding:0 max(4vw,18px)}.h{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:76px 0 24px}header{display:flex;padding:90px max(4vw,18px)}
-header{overflow-x:clip;min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:5vh}
-h1,h2{font-family:Unbounded,Figtree,sans-serif;margin:0;line-height:1.1;text-wrap:balance}h1{font-size:clamp(25px,3.3vw,44px);font-weight:600}h2{font-size:clamp(25px,2.7vw,36px);font-weight:600}
-p{margin:12px 0 0}ul{margin:16px 0 0;padding-left:18px}li{margin-bottom:8px}li::marker{color:var(--coral)}
-.p{width:min(500px,100%);background:rgba(4,24,29,.88);padding:clamp(20px,2.6vw,34px);border-radius:4px}
-header .p::before{content:'';position:absolute;z-index:-1;inset:-70px -25% -120px -30%;background:radial-gradient(closest-side,rgba(4,24,29,.92),rgba(4,24,29,.7) 55%,transparent)}
-header .p{position:relative;width:min(560px,100%);background:none;padding:0;pointer-events:none;text-shadow:0 1px 14px #04181d}
-section .p{max-height:calc(100vh - 92px);max-height:calc(100svh - 92px);overflow-y:auto}
-.yr{font:900 clamp(34px,3.6vw,52px)/1 Unbounded,sans-serif;color:var(--coral);margin:0 0 12px}.role{font-size:clamp(19px,1.9vw,25px);font-weight:600;line-height:1.3;color:var(--mint)}.btns{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:20px}a.b{text-shadow:none;font-weight:600;font-size:16px;min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:4px;text-decoration:none;background:var(--coral);color:var(--deep)}a.b:hover{background:var(--mint)}a.b.o{background:rgba(4,24,29,.8);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}a.b.o:hover{background:var(--ink);color:var(--deep)}
-.now{font-weight:600;font-size:20px;line-height:1.35;color:var(--mint);min-height:1.35em;margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.sub{color:#b5d8d5;margin-top:8px}
-button{font:600 16px Figtree,system-ui,sans-serif;color:var(--deep);background:var(--ink);border:0;border-radius:4px;min-height:48px;padding:10px 18px;cursor:pointer}button:hover{background:var(--mint)}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-header #pw{background:none;color:var(--ink);padding:0 6px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
-#n{font:900 clamp(80px,13vw,170px)/.95 Unbounded,sans-serif;color:var(--mint);font-variant-numeric:tabular-nums}
-.do{margin-top:18px}.do button{display:block;width:100%;text-align:left;margin-bottom:8px;background:#123a42;color:var(--ink)}.do code{display:block;font-weight:500;opacity:.85}.do button:hover{background:#1b525c}.do .ok{background:var(--mint)!important;color:var(--deep)}
-code{font:500 14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}#out{font-weight:600;min-height:52px}small{font-size:14px;color:#b5d8d5}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:20px 0 0}dt{font-weight:600;color:var(--mint)}dd{margin:2px 0 0;font-size:16px}
-#skills .p{width:min(640px,100%)}
-.mail{display:block;font:600 clamp(20px,2.6vw,34px)/1.2 Unbounded,sans-serif;color:var(--mint);margin:18px 0;overflow-wrap:anywhere}#contact .p{width:min(620px,100%)}
-.act{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.act a:not(.b){color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
-@media(max-width:760px){.h{align-items:flex-end;padding:64px 0 12px}.yr{font-size:34px;margin-bottom:8px}.p h2{font-size:22px}.now{margin-top:8px;font-size:17px}.p{padding:16px 18px}#n{font-size:64px}code{font-size:13px;line-height:1.3}.do button{padding:8px 12px;margin-bottom:6px}.do{margin-top:12px}#out{min-height:48px;margin-top:6px}.p{padding:20px}body{font-size:16px}nav{gap:14px}.rail{gap:16px;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}a.b{padding:0 16px}dl{gap:10px 16px;margin-top:12px}dt{font-size:15px;line-height:1.3}dd{font-size:14px;line-height:1.35}ul{margin-top:12px}li{margin-bottom:6px}}
-</style></head><body>
-<canvas id="c" aria-hidden="true"></canvas><p id="ld" role="status">Building the city…</p>
-<nav aria-label="Sections"><a class="me" href="#top">Idzhari</a><div class="rail" id="rail"><a href="#work">2019</a><a href="#y2023">2023</a><a href="#y2024">2024</a><a href="#y2025">2025</a><a href="#tickets">Tickets</a><a href="#case">Real case</a><a href="#sql">SQL</a><a href="#skills">Skills</a></div><a class="go" href="#contact">Contact</a><i id="bar"></i></nav>
-<header id="top" data-s><div class="p"><h1>Idzhari Syaeful Ma’mun</h1><p class="role">IT Application Support Analyst</p><p>2+ years keeping ERP and sales systems running for the people who depend on them. Tangerang, Banten.</p><div class="btns"><a class="b" href="#contact">Contact me</a><a class="b o" href="https://idzharism.github.io/Idzhari-Syaeful-Mamun-CV.pdf" download>Download CV</a><button id="pw">Cut the power</button></div></div></div></header>
-<main>
-<section id="work" data-s style="--h:120vh"><div class="h"><div class="p"><p class="yr">2019</p><h2>Bachelor of Computer Science</h2><p class="sub">Telkom University, Bandung, Indonesia<br>2019 to 2024</p></div></div></section>
-<section id="y2023" data-s style="--h:150vh"><div class="h"><div class="p"><p class="yr">2023</p><h2>Web Developer, Sub Quality Assurance</h2><p class="sub">PT. Gemilang Mitra Sejahtera, contract<br>Aug 2023 to Feb 2024</p><p>Testing software is like testing a lift before people ride it.</p><p class="now"></p><ul><li>Created detailed test plans and test cases from requirements.</li><li>Investigated and resolved bugs found in testing and in production.</li></ul><details><summary>More from this role</summary><ul><li>Documented and reported defects in bug tracking systems, working with developers and QA engineers.</li><li>Reviewed code against HTML, CSS and JavaScript standards.</li></ul></details></div></div></section>
-<section id="y2024" data-s style="--h:150vh"><div class="h"><div class="p"><p class="yr">2024</p><h2>IT User Support ERP Staff</h2><p class="sub">PT. Karya Megah Permai (Agung Sedayu Group)<br>Jun 2024 to Aug 2025</p><p>When a system locks people out of their work, I am the one they call.</p><p class="now"></p><ul><li>First point of contact for users with ERP AX problems.</li><li>Managed accounts and access rights under company security protocols.</li></ul><details><summary>More from this role</summary><ul><li>Investigated, diagnosed and resolved problems with functionality, data and access.</li><li>Guided users clearly on ERP AX features.</li><li>Identified root causes and put lasting solutions in place.</li></ul></details></div></div></section>
-<section id="y2025" data-s style="--h:145vh"><div class="h"><div class="p"><p class="yr">2025</p><h2>IT Application Support Analyst</h2><p class="sub">PT. Karya Megah Permai (Agung Sedayu Group)<br>Sep 2025 to present</p><p>The best fix is the one nobody has to wait for.</p><p class="now"></p><ul><li>Primary point of contact for the company’s sales application.</li><li>Correct business data with SQL (PostgreSQL, DBeaver), always with an approved request.</li></ul><details><summary>More from this role</summary><ul><li>Monitor application and database behavior to flag issues before users feel them.</li><li>Provision and grant access under company security protocols.</li><li>Coordinate with technical teams on root causes and fixes.</li></ul></details></div></div></section>
-<section id="tickets" data-s style="--h:145vh"><div class="h"><div class="p"><div id="n">80</div><h2>tickets left this month</h2><p>I resolve 50 to 80 helpdesk tickets in an average month, each within 2 working days. A ticket is one person asking for help. This is what a busy month looks like.</p></div></div></section>
-<section id="case" data-s style="--h:150vh"><div class="h"><div class="p"><p class="yr">1 month</p><h2>Three jobs at the same time</h2><p class="now"></p><ul><li>Finished user acceptance testing (UAT), the last check before people use a system.</li><li>Wrote the user manual.</li><li>Kept the helpdesk running.</li></ul><p><small>A real month from my work.</small></p></div></div></section>
-<section id="sql" data-s style="--h:155vh"><div class="h"><div class="p"><h2>One wrong number. Fixed safely.</h2><p>A customer’s bill shows ten million instead of one million. I fix mistakes like this in company data, always in this order. Try skipping a step.</p>
-<div class="do" id="do"><button id="q0">1. Get approval</button><button id="q1">2. Look before touching<code>SELECT total FROM invoices WHERE id = 1024;</code></button><button id="q2">3. Fix only that number<code>UPDATE invoices SET total = 1000000 WHERE id = 1024;</code></button></div><p id="out" aria-live="polite">The customer is waiting. What comes first?</p><small>Demo with made-up data.</small></div></div></section>
-<section id="skills" data-s style="--h:115vh"><div class="h"><div class="p"><h2>What keeps the lights on</h2><dl><div><dt>Helpdesk and ticketing</dt><dd>From first message to solved</dd></div><div><dt>Application support</dt><dd>Dynamics AX and sales applications</dd></div><div><dt>SQL and databases</dt><dd>PostgreSQL and DBeaver</dd></div><div><dt>Access management</dt><dd>User rights, set and monitored</dd></div><div><dt>Troubleshooting</dt><dd>Application, data and access issues</dd></div><div><dt>Documentation</dt><dd>Incident reports and MS Office</dd></div></dl><p>Clear communication, teamwork, and calm under pressure.</p></div></div></section>
-<section id="contact" data-s style="--h:100vh"><div class="h"><div class="p"><h2>Need someone to keep your systems up?</h2><a class="mail" href="mailto:idzharism@gmail.com">idzharism@gmail.com</a><div class="act"><button id="copy">Copy email</button><a class="b o" href="https://idzharism.github.io/Idzhari-Syaeful-Mamun-CV.pdf" download>Download CV</a><a href="https://www.linkedin.com/in/idzhariii">LinkedIn: idzhariii</a><span>Tangerang, Banten</span></div></div></div></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idzhari Syaeful Ma’mun | IT Application Support Analyst</title>
+<meta name="description" content="IT Application Support Analyst in Tangerang, Banten. Watch how I fix things.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idzharism.github.io/">
+<meta property="og:title" content="Idzhari Syaeful Ma’mun, IT Application Support Analyst">
+<meta property="og:description" content="IT Application Support Analyst in Tangerang, Banten. Watch how I fix things.">
+<meta property="og:image" content="https://idzharism.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Cpath d='M3 17h7l3-8 5 15 4-10 2 3h5' fill='none' stroke='%23c8ff45' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="scenes.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" class="nav dark" aria-label="Sections">
+  <a class="me" href="#top">Idzhari</a>
+  <div class="rail" id="rail">
+    <a href="#y2025">2025</a>
+    <a href="#tickets">Tickets</a>
+    <a href="#case">Real case</a>
+    <a href="#sql">SQL</a>
+    <a href="#skills">Skills</a>
+    <a href="#y2024">2024</a>
+    <a href="#y2023">2023</a>
+    <a href="#work">2019</a>
+  </div>
+  <a class="go" href="#contact">Contact</a>
+  <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+</nav>
+
+<header class="ch dark hero" id="top" data-scene="hero" style="--len:1.4">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1 id="name">Idzhari Syaeful Ma’mun</h1>
+      <div class="art" aria-hidden="true"></div>
+      <p class="role">IT Application Support Analyst</p>
+      <p class="intro">2+ years keeping ERP and sales systems running for the people who depend on them. Tangerang, Banten.</p>
+      <ul class="proof">
+        <li><b>50 to 80</b> helpdesk tickets a month, on average</li>
+        <li><b>2 days</b> <span class="nb">working-day</span> SLA for each ticket</li>
+        <li><b>SQL + ERP</b> PostgreSQL and Microsoft Dynamics AX</li>
+      </ul>
+      <div class="btns">
+        <a class="b" href="#contact">Contact me</a>
+        <a class="b o" href="Idzhari-Syaeful-Mamun-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="ch dark job" id="y2025" data-scene="queue" style="--len:2.5">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="year">2025</p>
+      <h2>IT Application Support Analyst</h2>
+      <p class="where">PT. Karya Megah Permai (Agung Sedayu Group)<br>Sep 2025 to present</p>
+      <p class="lede">The best fix is the one nobody has to wait for.</p>
+      <ol class="steps">
+        <li data-at="0">Everything runs normally</li>
+        <li data-at="0.18" data-tone="bad">One system starts to slow down</li>
+        <li data-at="0.42" data-tone="bad">Finding the cause early</li>
+        <li data-at="0.68">Fixed before anyone noticed</li>
+      </ol>
+      <ul class="facts">
+        <li>Primary point of contact for the company’s sales application, diagnosing and solving the problems users report.</li>
+        <li>Correct business data with SQL (PostgreSQL, DBeaver), checking every record first.</li>
+        <li>Work under strict change control: no change without an approved request, so every change can be traced and audited.</li>
+      </ul>
+      <details>
+        <summary>More from this role</summary>
+        <ul class="facts">
+          <li>Monitor application and database behavior to flag issues before users feel them.</li>
+          <li>Provision and grant access under company security protocols.</li>
+          <li>Coordinate with technical teams on root causes and fixes.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch light tickets" id="tickets" data-scene="tickets" style="--len:2.2">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="count" id="count">80</p>
+      <h2>tickets left this month</h2>
+      <p class="lede">I resolve 50 to 80 helpdesk tickets in an average month, each within a <span class="nb">2-working-day</span> SLA, the promised time to solve it. A ticket is one person asking for help. This is what a busy month looks like.</p>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch dark" id="case" data-scene="month" style="--len:2.1">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="year">1 month</p>
+      <h2>Three jobs at the same time</h2>
+      <ol class="steps">
+        <li data-at="0">Three jobs land in the same month</li>
+        <li data-at="0.3">Keeping all of them moving</li>
+        <li data-at="0.8">All three done</li>
+      </ol>
+      <ul class="facts">
+        <li>Finished user acceptance testing (UAT), the last check before people use a system.</li>
+        <li>Wrote the user manual.</li>
+        <li>Kept the helpdesk running.</li>
+      </ul>
+      <p class="note">A real month from my work.</p>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch light" id="sql" data-scene="invoice" style="--len:2.9">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h2>One wrong number. Fixed safely.</h2>
+      <p class="lede">A customer’s bill shows ten million instead of one million. The user reports it, their manager approves, and only then do I fix it. This is change control. Try skipping a step.</p>
+      <div class="do" id="do">
+        <button type="button" data-step="0">1. The user sends a ticket</button>
+        <button type="button" data-step="1">2. The user’s manager approves it</button>
+        <button type="button" data-step="2">3. I look before touching<code>SELECT total FROM invoices WHERE id = 1024;</code></button>
+        <button type="button" data-step="3">4. I fix only that number<code>UPDATE invoices SET total = 1000000 WHERE id = 1024;</code></button>
+      </div>
+      <p id="out" class="out" aria-live="polite">A user finds a wrong bill. What comes first?</p>
+      <p class="note">Demo with made-up data.</p>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch dark skills" id="skills" data-scene="lights" style="--len:1.6">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h2>What keeps the lights on</h2>
+      <div class="art" aria-hidden="true"></div>
+      <dl>
+        <div><dt>Helpdesk and ticketing</dt><dd>From first message to solved, within SLA</dd></div>
+        <div><dt>Application support</dt><dd>Microsoft Dynamics AX (ERP) and sales applications</dd></div>
+        <div><dt>SQL and databases</dt><dd>PostgreSQL and DBeaver</dd></div>
+        <div><dt>Access management</dt><dd>User rights, set and monitored</dd></div>
+        <div><dt>Troubleshooting</dt><dd>Application, data and access issues</dd></div>
+        <div><dt>Documentation</dt><dd>Incident reports and MS Office</dd></div>
+      </dl>
+      <p class="soft">Clear communication, teamwork, and calm under pressure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch light job" id="y2024" data-scene="doors" style="--len:2.4">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="year">2024</p>
+      <h2>IT User Support ERP Staff</h2>
+      <p class="where">PT. Karya Megah Permai (Agung Sedayu Group)<br>Jun 2024 to Aug 2025</p>
+      <p class="lede">When a system locks people out of their work, I am the one they call.</p>
+      <ol class="steps">
+        <li data-at="0" data-tone="bad">Three people are stuck</li>
+        <li data-at="0.215">First one is back in</li>
+        <li data-at="0.475">Error solved</li>
+        <li data-at="0.735">Everyone can work again</li>
+      </ol>
+      <ul class="facts">
+        <li>First point of contact for users of Microsoft Dynamics AX, the company’s ERP system.</li>
+        <li>Managed accounts and access rights under company security protocols.</li>
+        <li>Identified root causes and put lasting solutions in place.</li>
+      </ul>
+      <details>
+        <summary>More from this role</summary>
+        <ul class="facts">
+          <li>Investigated, diagnosed and resolved problems with functionality, data and access.</li>
+          <li>Guided users clearly on Dynamics AX features.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch dark job" id="y2023" data-scene="lift" style="--len:2.6">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="year">2023</p>
+      <h2>Web Developer, Sub Quality Assurance</h2>
+      <p class="where">PT. Gemilang Mitra Sejahtera, contract<br>Aug 2023 to Feb 2024</p>
+      <p class="lede">Testing software is like testing a lift before people ride it.</p>
+      <ol class="steps">
+        <li data-at="0">Testing the lift</li>
+        <li data-at="0.265" data-tone="bad">It gets stuck. Where is the problem?</li>
+        <li data-at="0.45" data-tone="bad">Bug found. Going up to repair it</li>
+        <li data-at="0.74">Fixed, tested again, safe to open</li>
+      </ol>
+      <ul class="facts">
+        <li data-lit="0,0.34">Created detailed test plans and test cases from requirements.</li>
+        <li data-lit="0.34,0.74">Investigated and resolved bugs found in testing and in production.</li>
+      </ul>
+      <details>
+        <summary>More from this role</summary>
+        <ul class="facts">
+          <li>Documented and reported defects in bug tracking systems, working with developers and QA engineers.</li>
+          <li>Reviewed code against HTML, CSS and JavaScript standards.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch light" id="work" data-scene="study" style="--len:1.4">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <p class="year">2019</p>
+      <h2>Bachelor of Computer Science</h2>
+      <p class="where">Telkom University, Bandung, Indonesia<br>2019 to 2024</p>
+    </div>
+    <div class="art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ch light contact" id="contact" data-scene="contact" style="--len:1">
+  <div class="frame">
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h2>Need someone to keep your systems up?</h2>
+      <a class="mail" href="mailto:idzharism@gmail.com">idzharism@<wbr>gmail.com</a>
+      <div class="art" aria-hidden="true"></div>
+      <div class="btns">
+        <button id="copy" class="b" type="button">Copy email</button>
+        <a class="b o" href="Idzhari-Syaeful-Mamun-CV.pdf" download>Download CV</a>
+        <a class="quiet" href="https://www.linkedin.com/in/idzhariii">LinkedIn: idzhariii</a>
+        <span class="place">Tangerang, Banten</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script>{
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// shared state: the page writes it, the scene reads it
-const S={p:0,q:0,left:80,power:1,L:[],dirty:1};
-const sec=[...document.querySelectorAll('[data-s]')];let stops=[];
-const links=[null,...document.querySelectorAll('#rail a'),null];let cur=-1;
-const measure=()=>{const v=innerHeight;stops=sec.map((e,i)=>{const h=e.querySelector('.h');if(h)h.style.top=Math.min(0,v-h.offsetHeight)+'px';const r=e.getBoundingClientRect(),y=r.top+scrollY;return i?[y,y+r.height-v]:[0,0]})};
-// inside a section the camera holds and its story plays (L); between sections it flies (p)
-const progress=()=>{const y=scrollY,n=stops.length-1;let i=0;while(i<n&&y>=stops[i+1][0])i++;const[a,b]=stops[i];S.p=y<=b||i==n?i:i+(y-b)/(stops[i+1][0]-b);
-const v=innerHeight;S.L=stops.map(([a,b])=>Math.max(0,Math.min(1,(y-a+v*.3)/(b-a+v*.42))));// stories start just before the section lands and end just after it leaves
-$('bar').style.transform=`scaleX(${Math.min(1,y/Math.max(1,stops[n][0]))})`;const now=Math.round(S.p);if(now!==cur){cur=now;links.forEach((l,j)=>{if(!l)return;if(j==now){l.setAttribute('aria-current','true');const q=$('rail');q.scrollTo({left:l.offsetLeft-q.offsetLeft-q.clientWidth/2+l.offsetWidth/2,behavior:calm?'auto':'smooth'})}else l.removeAttribute('aria-current')})}
-if(!S.auto){tickets(S.L[5]);invoice(S.L[7])}S.dirty=1};
-const MSG=['Approved. Now look at the record before changing it.','Found it: Rp10.000.000 should be Rp1.000.000. One zero too many.','Fixed. The bill is right and no other bill changed. Press 1 to try it again.'];
-function tickets(L){const n=Math.round(80*(1-Math.max(0,Math.min(1,(L-.05)/.85))));if(n!==S.left){S.left=n;$('n').textContent=n}}
-function invoice(L){if(S.hand)return;const q=L>.72?3:L>.5?2:L>.28?1:0;if(q!==S.q){S.q=q;tell(q-1)}}
-function tell(n){for(let i=0;i<3;i++)$('q'+i).className=i<S.q?'ok':'';$('out').textContent=n<0?'The customer is waiting. What comes first?':MSG[n]}
-addEventListener('scroll',progress,{passive:true});const re=()=>{measure();progress()};addEventListener('resize',re);new ResizeObserver(re).observe(document.body);re();
-$('do').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.id[1];S.hand=S.dirty=1;
-if(n==0&&S.q==3){S.q=0;tell(-1)}else if(n<S.q)$('out').textContent='Already done.';else if(n>S.q){S.bk=S.q;S.bt=performance.now();$('out').textContent=S.q?'Stopped. Look at the record first, so you change the right one.':'Stopped. Nobody has approved this change yet.'}else{S.q++;tell(n)}};
-$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('idzharism@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy email',2000)};
-const power=v=>{S.power=v;S.flip=S.dirty=1;$('pw').textContent=v?'Cut the power':'Restore the power'};$('pw').onclick=()=>power(S.power?0:1);
-
-function scene(){
-const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),C=h=>new T.Color(h),cv=$('c');
-// if the first try fails or draws only black, reload once with lighter graphics settings, then fall back to text
-let safe=null;try{safe=sessionStorage.getItem('safe')}catch{}
-let gl;const fail=why=>{if(S.dead)return;S.dead=1;S.auto=false;if(!safe){let ok=0;try{sessionStorage.setItem('safe','1');ok=1}catch{}if(ok){location.reload();return}}cv.className='';$('pw').hidden=true;$('ld').textContent='The 3D city could not start here ('+why+'). You can still read everything.'};
-try{gl=new T.WebGLRenderer(safe?{canvas:cv,antialias:false}:{canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){fail('no WebGL');return}
-gl.debug.checkShaderErrors=false;
-const gpu=()=>{try{const g=gl.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)).slice(0,90)}catch{return'unknown GPU'}};
-const blank=()=>{const g=gl.getContext(),b=new Uint8Array(4);for(const[x,y]of[[.5,.5],[.5,.95],[.1,.8],[.9,.8],[.9,.1]]){g.readPixels(Math.floor(g.drawingBufferWidth*x),Math.floor(g.drawingBufferHeight*y),1,1,g.RGBA,g.UNSIGNED_BYTE,b);if(b[0]+b[1]+b[2]>6)return false}return true};
-gl.outputEncoding=T.LinearEncoding;
-const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.5,900);
-let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const U={t:{value:0},wave:{value:0},day:{value:0},hor:{value:C('#0e5a63')},top:{value:C('#031419')},cam:{value:V(0,0,0)},pul:{value:new T.Vector4(0,0,-1,0)},px:{value:1}};
-const fogF=`uniform vec3 hor,top,cam;uniform float day;vec3 fog(vec3 c,vec3 w){float d=length(w-cam);return mix(c,hor,1.-exp(-pow(d/mix(150.,210.,day),1.7)));}`;
-// ---- city
-const B=[],SC=[0,[17,20],[-28,-36],[28,-84],[-28,-132],[28,-180],[-28,-228],[28,-276],[0,-332],[44,-378]];
-for(let x=-93;x<=93;x+=6)for(let z=74;z>=-490;z-=6){
- if(Math.abs(x)<8||((z+588)%48)<6)continue;
- if(SC.slice(2,8).some(([a,b])=>x*a>0&&Math.abs(x)<49&&z>b-10&&z<b+47))continue;
- if(Math.abs(x)<24&&z<-286&&z>-348||Math.abs(x-44)<13&&z<-342&&z>-394)continue;
- if(z>-6&&Math.abs(x)<34)continue;
- const core=Math.exp(-((x*x)/2600))*(.55+.45*Math.sin(z*.045+1.2)),edge=Math.abs(x)<12?.75:1;
- let h=(3+R()*7+Math.pow(R(),2.2)*30*core)*edge;if(z>-20&&z<30)h=Math.min(h,13);if(z<-344)h=Math.min(h,20);
- const w=3.6+R()*1.7,d=3.6+R()*1.7,r=R();
- B.push([x,0,z,w,h,d,r,0]);
- if(h>13){const h2=h*(.18+R()*.2);B.push([x,h,z,w*.66,h2,d*.66,r,0]);if(R()>.45)B.push([x,h+h2,z,.22,3+R()*4,.22,.01,2])}
-}
-const geo=new T.BoxGeometry(1,1,1);geo.translate(0,.5,0);
-const aR=new Float32Array(B.length*2),mt=new T.Matrix4(),mats=[];
-B.forEach((b,i)=>{aR[i*2]=b[6];aR[i*2+1]=b[7];mats.push(mt.clone().makeScale(b[3],b[4],b[5]).setPosition(b[0],b[1],b[2]))});
-geo.setAttribute('aR',new T.InstancedBufferAttribute(aR,2));
-const vs=`attribute vec2 aR;uniform float wave,flip;varying vec3 w,n;varying vec2 r;varying float on;
-void main(){vec4 p=instanceMatrix*vec4(position,1.);vec2 c=instanceMatrix[3].xz;float d=length(c-vec2(0.,8.));on=clamp((wave-d)/16.,0.,1.);
-float e=on-1.;float g=1.+2.2*e*e*e+1.2*e*e;p.y*=mix(.3,1.,g);w=p.xyz;n=normal;r=aR;p.y*=flip;gl_Position=projectionMatrix*viewMatrix*p;}`;
-const fs=`uniform float t,wave;uniform vec4 pul;varying vec3 w,n;varying vec2 r;varying float on;${fogF}
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-void main(){
- float side=1.-step(.5,abs(n.y));vec2 q=vec2(abs(n.x)>.5?w.z:w.x,w.y)/vec2(.62,.95);vec2 id=floor(q),f=fract(q);
- float fw=max(fwidth(q.x),fwidth(q.y)),aa=clamp(fw*1.5,.02,.5);
- float m=smoothstep(.16-aa*.3,.16+aa,f.x)*(1.-smoothstep(.84-aa,.84+aa*.3,f.x))*smoothstep(.22-aa*.3,.22+aa,f.y)*(1.-smoothstep(.8-aa,.8+aa*.3,f.y));
- m=mix(m,.38,smoothstep(.45,1.1,fw))*side*(1.-step(1.5,r.y));
- float k=h(id+floor(r.x*997.+.5)*.37+floor(n.xz+.5)*7.),lit=step(.5+.25*sin(r.x*40.),k);lit=mix(lit,.4,smoothstep(.7,1.6,fw));
- float tw=.85+.15*sin(t*(1.+k*2.)+k*60.);
- vec3 wc=mix(vec3(1.,.74,.5),vec3(1.,.93,.78),fract(k*7.));wc=mix(wc,vec3(.45,.95,.92),step(.9,fract(k*13.)));
- vec3 base=mix(vec3(.022,.085,.1),vec3(.05,.15,.17),r.x);
- float sun=max(dot(n,normalize(vec3(-.45,.45,-.75))),0.);
- vec3 dc=mix(vec3(.86,.5,.42),vec3(.98,.82,.7),fract(r.x*5.));dc=mix(dc,vec3(.3,.56,.6),step(.72,fract(r.x*11.)));
- vec3 col=mix(base*(1.+.6*n.y+.35*n.x),dc*(.4+.85*sun+.18*n.y),day);
- col=mix(col,mix(vec3(.02,.07,.085),mix(hor,top,.55)*.62,day),m*.85);
- float pw=smoothstep(.25,.8,on);float glow=m*lit*pw*tw*(1.-day*.82);
-
- col+=wc*glow*1.15;
- col+=vec3(1.,.6,.35)*exp(-w.y*.55)*.22*pw*(1.-day)*side;
- float d=length(w.xz-vec2(0.,8.));col+=vec3(.5,1.,.85)*exp(-abs(d-wave)*.35)*.8*step(wave,330.)*(1.-day*.5);
- float d2=length(w.xz-pul.xy);col+=vec3(1.,.55,.4)*exp(-abs(d2-pul.z)*.5)*pul.w*1.1;
- col+=step(1.5,r.y)*vec3(1.,.2,.15)*step(.6,fract(t*.6+r.x))*.35*(1.-day);
- gl_FragColor=vec4(fog(col,w),1.);}`;
-const city=f=>{const m=new T.InstancedMesh(geo,new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:{...U,flip:{value:f}},side:f<0?T.BackSide:T.FrontSide,extensions:{derivatives:true}}),B.length);mats.forEach((x,i)=>m.setMatrixAt(i,x));m.frustumCulled=false;m.renderOrder=f<0?0:2;sc.add(m);return m};
-city(1);const refl=city(-1);
-// ---- wet ground, drawn over the mirrored city
-const gm=new T.Mesh(new T.PlaneGeometry(1600,1600).rotateX(-Math.PI/2),new T.ShaderMaterial({transparent:true,uniforms:U,vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-fragmentShader:`uniform float t,wave;uniform vec4 pul;varying vec3 w;${fogF}
-void main(){float d=length(w.xz-vec2(0.,8.)),on=smoothstep(0.,10.,wave-d);float ax=abs(w.x);
- vec3 c=mix(vec3(.012,.05,.06),mix(hor,vec3(.62,.5,.47),.6)*.72,day);
- float z=mod(w.z+300.,48.);float cross_=exp(-abs(z-0.)*.35);
- c+=vec3(1.,.55,.32)*(exp(-abs(ax-5.)*.8)*.22+cross_*.1)*on*(1.-day);
- c+=vec3(1.,.8,.6)*step(abs(ax-.0),.09)*step(.5,fract(w.z*.16))*(.25+.3*day)*exp(-length(w-cam)*.012);
- c+=vec3(.5,1.,.85)*exp(-abs(d-wave)*.45)*.9*step(wave,330.);
- float d2=length(w.xz-pul.xy);c+=vec3(1.,.5,.35)*exp(-abs(d2-pul.z)*.7)*pul.w*1.3;
- float a=mix(.62,.93,day);a=mix(a,1.,smoothstep(120.,260.,length(w-cam)));gl_FragColor=vec4(fog(c,w),a);}`}));gm.renderOrder=1;gm.position.y=.01;sc.add(gm);
-// ---- sky
-const sky=new T.Mesh(new T.SphereGeometry(700,48,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:U,vertexShader:`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
-fragmentShader:`uniform vec3 hor,top;uniform float day,t;varying vec3 d;float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}
-float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(vec3(i,1.)),h(vec3(i+vec2(1,0),1.)),f.x),mix(h(vec3(i+vec2(0,1),1.)),h(vec3(i+1.,1.)),f.x),f.y);}
-void main(){vec3 n=normalize(d);float y=max(n.y,0.);vec3 c=mix(hor,top,1.-exp(-y*4.2));
- vec3 g=floor(n*190.);float s=step(.9972,h(g));c+=s*(1.-day)*smoothstep(.06,.3,y)*(.45+.45*sin(t*2.+h(g+1.)*40.));
- vec3 sp=normalize(vec3(0.,mix(-.12,.105,smoothstep(.25,1.,day)),-1.));float a=acos(clamp(dot(n,sp),-1.,1.));
- c+=vec3(1.,.48,.28)*exp(-a*4.5)*.5*smoothstep(.1,.7,day);
- vec2 q=n.xz/(y+.12);float cl=ns(q*1.6+t*.015)*.6+ns(q*3.7-t*.01)*.4;cl=smoothstep(.52,.85,cl)*smoothstep(.02,.16,y);
- c=mix(c,mix(hor*.8,vec3(1.,.86,.78),day),cl*mix(.35,.6,day));c=mix(min(c,1.),vec3(1.,.98,.9),(1.-smoothstep(.064,.068,a))*smoothstep(.3,.5,day));gl_FragColor=vec4(c,1.);}`}));sky.renderOrder=-1;sky.frustumCulled=false;sc.add(sky);
-// ---- traffic and tickets
-const pv=(b,f,add=true)=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending,uniforms:{...U},vertexShader:b,fragmentShader:f});
-const N=900,cp=new Float32Array(N*3),cs=new Float32Array(N*2);for(let i=0;i<N;i++){const d=R()>.5?1:-1,av=R()<.45;cs[i*2]=d*(5+R()*9);cs[i*2+1]=av?0:1;cp.set(av?[d*(1.6+R()*2.2),.45,R()*363]:[R()*200,.45,-300+48*Math.floor(R()*6)+48+3+d*1.2],i*3)}
-const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(cp,3));cg.setAttribute('s',new T.BufferAttribute(cs,2));
-const cars=new T.Points(cg,pv(`attribute vec2 s;uniform float t,px,wave,day;varying vec3 c;void main(){vec3 p=position;if(s.y<.5)p.z=mod(p.z+s.x*t,363.)-283.;else p.x=mod(p.x+s.x*t,200.)-100.;
- bool away=s.y<.5?s.x<0.:s.x<0.;c=(away?vec3(1.,.2,.13):vec3(1.,.92,.75))*step(length(p.xz-vec2(0.,8.)),wave)*(1.-day*.75);vec4 m=viewMatrix*vec4(p,1.);gl_PointSize=clamp(px*.85/-m.z,1.5,40.);gl_Position=projectionMatrix*m;}`,
-`varying vec3 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*(pow(max(1.-d,0.),2.)+step(d,.3)*.8),1.);}`));cars.frustumCulled=false;cars.renderOrder=4;sc.add(cars);
-// ---- signs
-const tex=(s,w,h,font,fill)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.font=font;x.textAlign='center';x.textBaseline='middle';x.fillStyle=fill;const W=x.measureText(s).width;x.setTransform(Math.min(1,(w-20)/W),0,0,1,w/2,h/2+h*.03);x.fillText(s,0,0);const t=new T.CanvasTexture(k);t.anisotropy=8;return t};
-const sign=new T.Group(),lay=[];sc.add(sign);const mir=new T.Group();mir.scale.y=-1;sc.add(mir);
-const mk=()=>{const t=tex('IDZHARI',2048,420,'900 390px Unbounded,Arial Black,sans-serif','#fff'),g=new T.PlaneGeometry(50,10.25),n=16;
- for(let i=0;i<n;i++)for(const G of[sign,mir]){const m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,alphaTest:.5,side:T.DoubleSide,fog:false}));m.position.z=i*.16;m.renderOrder=G===mir?0:3;m.userData=i/(n-1);G.add(m);lay.push(m)}};
-const post=new T.MeshBasicMaterial({color:'#0a2f36'});for(const x of[-21,-7,7,21]){const m=new T.Mesh(new T.BoxGeometry(.5,11,.5),post);m.position.set(x,-9.5,.8);m.renderOrder=3;sign.add(m)}
-const bar=new T.Mesh(new T.BoxGeometry(50,.5,1.6),post);bar.position.set(0,-5,.8);bar.renderOrder=3;sign.add(bar);
-const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));let signY=14,t=0,wv=calm?400:-14;
-// ---- story scenes: one small person (Idzhari) fixes something in each
-const seg=(x,a,b)=>{const k=cl(x,a,b);return k*k*(3-2*k)},mix=(a,b,k)=>a+(b-a)*k,mc={},M=h=>mc[h]||(mc[h]=new T.MeshLambertMaterial({color:h})),glowM=h=>new T.MeshBasicMaterial({color:h});
-const hemi=new T.HemisphereLight('#dff6ff','#3a5a60',.8),key=new T.DirectionalLight('#fff0dc',.55);key.position.set(5,9,12);sc.add(hemi,key);
-const box=(g,w,h,d,m,x=0,y=0,z=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),typeof m=='string'?M(m):m);o.position.set(x,y,z);g.add(o);return o};
-const canvas=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'),w,h);const x=new T.CanvasTexture(k);x.anisotropy=8;return x};
-const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-const UI='Figtree,system-ui,sans-serif',DI='Unbounded,Arial Black,sans-serif';
-const label=(g,s,bg,fg='#04181d',size=1.15)=>{const c=document.createElement('canvas').getContext('2d');c.font='600 60px '+UI;const w=Math.ceil(c.measureText(s).width)+72;
- const o=new T.Sprite(new T.SpriteMaterial({map:canvas(w,128,x=>{x.fillStyle=bg;rr(x,2,2,w-4,104,24);x.fill();x.beginPath();x.moveTo(w/2-16,104);x.lineTo(w/2,126);x.lineTo(w/2+16,104);x.fill();x.fillStyle=fg;x.font='600 60px '+UI;x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,56)}),transparent:true,depthTest:false}));
- o.renderOrder=9;o.center.set(.5,0);o.pop=v=>{o.visible=v>.02;const b=size*(v<1?v*(1+.5*Math.sin(v*Math.PI)):1);o.scale.set(b*w/128,b,1)};o.pop(0);g.add(o);return o};
-const CO='#ff7d61',MI='#7af0c8',CR='#fff3e2';
-const faces={};for(const[k,m]of[['sad',[52,96,64,80,76,96]],['ok',[50,88,64,90,78,88]],['joy',[46,80,64,106,82,80]]])faces[k]=new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(128,128,x=>{x.fillStyle=x.strokeStyle='#1d1412';x.lineWidth=8;x.lineCap='round';x.beginPath();x.ellipse(38,52,8,11,0,0,7);x.ellipse(90,52,8,11,0,0,7);x.fill();x.beginPath();x.moveTo(m[0],m[1]);x.quadraticCurveTo(m[2],m[3],m[4],m[5]);x.stroke()})});
-const shG=new T.CircleGeometry(.95,28).rotateX(-Math.PI/2),shM=new T.MeshBasicMaterial({color:'#04181d',transparent:true,opacity:.35,depthWrite:false});
-const man=(g,x,z,o={})=>{const f=new T.Group(),j=o.coat||'#ff8a4c',sk=o.skin||'#dba277',pants=o.pants||'#17313a';f.position.set(x,.25,z);f.scale.setScalar(o.s||1.15);g.add(f);
- const sh=new T.Mesh(shG,shM);sh.position.y=.02;f.add(sh);
- const limb=(X,Y,w,h,d,c,end)=>{const p=new T.Group();p.position.set(X,Y,0);f.add(p);box(p,w,h,d,c,0,-h/2,0);box(p,w*1.04,.16,d*1.25,end,0,-h-.02,d*.1);return p};
- f.lL=limb(-.24,.98,.36,.86,.4,pants,'#0a1a20');f.lR=limb(.24,.98,.36,.86,.4,pants,'#0a1a20');box(f,.98,1.06,.58,j,0,1.5,0);
- if(!o.coat){box(f,.26,1.0,.04,'#fff3e2',0,1.53,.29);box(f,.7,.8,.26,'#1f8f8a',0,1.52,-.4)}
- f.aL=limb(-.63,1.98,.27,.86,.32,j,sk);f.aR=limb(.63,1.98,.27,.86,.32,j,sk);
- f.hd=new T.Group();f.hd.position.y=2.06;f.add(f.hd);box(f.hd,.84,.8,.76,sk,0,.42,0);const hr=o.hair||'#1d1412';box(f.hd,.9,.24,.84,hr,0,.86,-.02);box(f.hd,.9,.55,.16,hr,0,.6,-.37);if(o.scarf){for(const q of[-.44,.44])box(f.hd,.12,.9,.82,hr,q,.42,-.02);box(f.hd,.95,.2,.86,hr,0,-.02,0)}
- f.fc=new T.Mesh(new T.PlaneGeometry(.78,.78),faces.ok);f.fc.position.set(0,.42,.386);f.hd.add(f.fc);
- if(o.lap){const l=new T.Group();l.position.set(0,-.9,.3);f.aL.add(l);box(l,.75,.06,.52,'#d5e6e6');const q=box(l,.75,.52,.05,'#d5e6e6',0,.26,-.26);box(l,.66,.43,.02,glowM(MI),0,.27,-.23);l.rotation.y=.2}
- f.mood=k=>{f.fc.material=faces[k]};f.pose=(a,b,l=0,r=0)=>{f.aL.rotation.x=-a;f.aR.rotation.x=-b;f.lL.rotation.x=l;f.lR.rotation.x=r};
- f.go=(ax,az,bx,bz,u,ph=0)=>{f.position.x=mix(ax,bx,u);f.position.z=mix(az,bz,u);const m=Math.min(1,8*u*(1-u)),w=Math.sin((ph+u*Math.hypot(bx-ax,bz-az))*2.4)*.65*m;f.pose(o.lap?.5:-w,w,w,-w);return m};return f};
-const crew=[{coat:'#58c4d8',skin:'#e8b48c'},{coat:'#f3d9b1',skin:'#a86f4a',hair:'#c2465a',scarf:1},{coat:'#c2465a',skin:'#dba277',hair:'#3a241a'},{coat:'#3f8f7f',skin:'#c98d62',hair:'#e9e2d5'}];
-const stage=(x,z,r=10)=>{const g=new T.Group();g.position.set(x,0,z);sc.add(g);const d=new T.Mesh(new T.CylinderGeometry(r,r+.25,.25,64),M('#1d5a62'));d.position.y=.125;g.add(d);const e=new T.Mesh(new T.TorusGeometry(r+.1,.07,8,90).rotateX(Math.PI/2),glowM(CO));e.position.y=.22;g.add(e);return g};
-const G=[],A=[];
-function story(){// each A[i](L,dt) animates scene i; L runs 0 to 1 while its section is on screen
-// 0 hero
-{const g=G[0]=new T.Group();sc.add(g);const m=man(g,10,44,{lap:1,s:1.55});G[0].me=m;m.rotation.y=-.35;A[0]=()=>{const on=cl(wv,0,14);m.mood(on>.5?'joy':'sad');m.pose(.5,on>.5?2.7+Math.sin(t*7)*.25:0);m.position.y=.02}}
-// 1 graduation
-{const g=G[1]=stage(...SC[1],9),w='#fff0dc';for(let i=0;i<3;i++)box(g,12-i*.8,.35,5-i*.8,'#e6c9b4',0,.42+i*.35,-2.5);for(let i=0;i<6;i++)box(g,.7,4.4,.7,w,-4.5+i*1.8,3.5,-1.3);box(g,10.4,4.4,.4,'#c2465a',0,3.5,-3.4);box(g,11,1.3,3.4,w,0,6.3,-2.3);
- const r=new T.Mesh(new T.CylinderGeometry(.01,6.1,1.9,4,1).rotateY(Math.PI/4).scale(1.25,1,.4),M('#ffd9bd'));r.position.set(0,7.9,-2.3);g.add(r);
- const n=new T.Mesh(new T.PlaneGeometry(10,1.25),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(1280,160,x=>{x.fillStyle='#8c2238';x.font='600 82px '+DI;x.textAlign='center';x.textBaseline='middle';x.fillText('Telkom University',640,84,1240)})}));n.position.set(0,6.3,-.58);g.add(n);
- const cap=()=>{const c=new T.Group();box(c,1.25,.09,1.25,'#12262c').rotation.y=.78;box(c,.7,.3,.7,'#12262c',0,-.18,0);box(c,.07,.5,.07,CO,.6,-.22,0);g.add(c);return c};
- const ps=[man(g,-3.6,2.6,crew[1]),man(g,0,3.6,{s:1.35}),man(g,3.6,2.6,crew[0])],cs=ps.map(cap);
- A[1]=L=>{ps.forEach((p,i)=>{const u=cl(L,.12+i*.07,.95),y=3.1*p.scale.x+.3,up=Math.sin(u*Math.PI*.62);p.mood(L>.1?'joy':'ok');const a=2.9*seg(L,.05,.2);p.pose(a,a);p.position.y=.25+Math.abs(Math.sin(t*5+i))*.25*seg(L,.2,.3);cs[i].position.set(p.position.x+(i-1)*u*1.2,y+up*5.2,p.position.z);cs[i].rotation.set(u*7,u*5,u*(i-1)*3)})}}
-// 2 QA: the lift gets stuck, he finds it and repairs it
-{const g=G[2]=stage(...SC[2]),wm=glowM('#24505a'),cm=glowM(CR),wall='#2d7480';box(g,10,13.6,.5,'#123d47',0,7,-2.4);
- for(const s of[-1,1]){box(g,3.2,13.6,4,wall,s*3.4,7,-.5);for(let i=0;i<4;i++)for(const q of[-.7,.7])box(g,.95,1.6,.08,wm,s*3.4+q,2.2+i*3.2,1.53)}
- box(g,10.8,.5,4.8,'#fff0dc',0,14,-.4);for(let i=1;i<5;i++)box(g,3.6,.16,.3,'#fff0dc',0,.3+i*3.2,-1.9);for(const q of[-1.6,1.6])box(g,.14,13.4,.14,'#fff0dc',q,7,1.4);
- const cab=new T.Group();g.add(cab);box(cab,2.8,2.7,2,'#fff0dc');box(cab,2.3,2.2,.06,cm,0,-.05,1.02);box(cab,.08,2.2,.1,'#8a5a4a',0,-.05,1.05);const rope=box(g,.08,1,.08,'#fff0dc');
- const lamp=glowM(CO);box(cab,.5,.3,.1,lamp,0,1.6,1);
- const scan=box(g,11.2,.14,5.6,new T.MeshBasicMaterial({color:MI,transparent:true,opacity:.85}));
- const pf=new T.Group();g.add(pf);box(pf,2.6,.18,1.6,CO);box(pf,2.6,.08,.08,CO,0,.9,.75);for(const q of[-1.25,1.25])box(pf,.08,.9,.08,CO,q,.45,.75);const ro=[-1.25,1.25].map(()=>box(g,.05,1,.05,'#cfe8e6'));
- const me=man(g,5,4,{lap:1}),wr=box(me.aR,.12,.7,.12,'#e8eef0',0,-1.05,.25);const sp=[...Array(7)].map(()=>box(g,.13,.13,.13,glowM('#ffd27a')));
- const l1=label(g,'Stuck!',CO),l2=label(g,'Bug found',CO),l3=label(g,'Fixed',MI);
- A[2]=L=>{const up=seg(L,.08,.28),fx=seg(L,.77,.83),end=seg(L,.86,.97),y=mix(mix(1.7,7.5,up),11.6,end),jam=seg(L,.26,.29)*(1-fx);
-  cab.position.set(jam*.1*Math.sin(t*22)*(L<.5?1:.2),y,.2);cab.rotation.z=jam*.17;rope.scale.y=13.6-y;rope.position.set(0,(13.6+y)/2,-.4);
-  lamp.color.set(jam>.5?(t*3%1>.5?CO:'#5a1d18'):MI);cm.color.set(jam>.5?'#ff9a7a':CR);wm.color.set('#24505a').lerp(C('#ffd9a0'),end);
-  const sc_=seg(L,.33,.46);scan.visible=L>.33&&L<.5;scan.position.set(0,mix(.4,7.5,sc_),.2);
-  const w=seg(L,.48,.56),r=seg(L,.57,.67)*(1-seg(L,.87,.96)),py=mix(.36,6.2,r);pf.position.set(1.4,py,2.9);ro.forEach((o,i)=>{o.scale.y=14-py;o.position.set(1.4+(i?1.25:-1.25),(14+py)/2,2.9)});
-  me.go(5,4,1.4,2.9,w);me.position.y=py*(w>.95?1:0)+(w>.95?.1:.25);const work=L>.67&&L<.8;wr.visible=L>.5;
-  me.rotation.y=L<.48?-.5:L<.84?mix(-1,Math.PI+.7,seg(L,.55,.62)):mix(Math.PI+.7,Math.PI*2,seg(L,.84,.88));if(work)me.pose(.5,2+Math.sin(t*16)*.4);else if(L>.88)me.pose(.5,2.8);me.mood(L>.85?'joy':jam>.5?'sad':'ok');
-  sp.forEach((o,i)=>{const k=(t*1.6+i*.37)%1;o.visible=jam>.5&&(L<.36||work);o.position.set(.7+Math.sin(i*9)*1.6*k,y+1.2+k*1.2-k*k*3,1.8+k)});
-  l1.position.set(0,y+2,2);l1.pop(seg(L,.28,.31)*(1-seg(L,.44,.46)));l2.position.set(0,y+2,2);l2.pop(seg(L,.46,.49)*(1-seg(L,.77,.79)));l3.position.set(0,y-3,2.2);l3.pop(seg(L,.82,.85))}}
-// 3 ERP support: three people at locked doors
-{const g=G[3]=stage(...SC[3]);box(g,15,6,1.2,'#2d7480',0,3.2,-1.6);box(g,15.6,.5,1.8,'#fff0dc',0,6.3,-1.5);
- const say=["I can't log in","It shows an error","How does this work?"],D=[-4.9,0,4.9].map((x,i)=>{box(g,3,4.4,.2,'#fff0dc',x,2.4,-.95);const inn=glowM('#ffd9a0');box(g,2.4,3.9,.1,inn,x,2.2,-.86);const dr=box(g,2.4,3.9,.16,'#b8485a',x,2.2,-.74),lk=glowM(CO);box(g,.6,.34,.2,lk,x,5.1,-.9);
-  const p=man(g,x+.75,1.4,crew[i]);p.rotation.y=-.35;const a=label(g,say[i],CR,'#04181d',1.05),b=label(g,'Thank you!',MI,'#04181d',1.05);a.position.set(x+.4,i==1?6.1:4.5,2);b.position.copy(a.position);return{x,dr,lk,p,a,b}});
- const me=man(g,-8,4,{lap:1,s:1.25}),X=[-8.4,-6.2,-1.5,3.4];
- A[3]=L=>{let k=0;const T0=[.06,.33,.6];let mv=0;for(let i=0;i<3;i++){const u=seg(L,T0[i],T0[i]+.1);if(L>=T0[i]||!i)mv=me.go(X[i],4,X[i+1],3.4,u,i*2)}
-  me.rotation.y=mix(2.2,1.45,mv);let ok=0;
-  D.forEach((d,i)=>{const f=seg(L,T0[i]+.15,T0[i]+.21);ok+=f;d.dr.position.x=d.x-f*2.3;d.dr.scale.x=1-f*.96;d.dr.position.x=d.x-f*1.15;d.lk.color.set(f>.5?MI:CO);d.p.mood(f>.5?'joy':'sad');const j=f>.5?Math.abs(Math.sin(t*5+i))*.22:0;d.p.position.y=.25+j;d.p.pose(f>.5?2.8:.9+Math.sin(t*4+i)*.25,f>.5?2.8:.9-Math.sin(t*4+i)*.25);d.p.hd.rotation.z=f>.5?0:Math.sin(t*2.4+i)*.12;d.a.pop((1-f)*seg(L,-.1,.02));d.b.pop(seg(L,T0[i]+.19,T0[i]+.23))});
-  if(mv<.05){me.pose(1.2,1.2+Math.sin(t*9)*.25);if(L>.86){me.rotation.y=0;me.pose(.5,2.8+Math.sin(t*7)*.2)}}me.mood(L>.8?'joy':'ok')}}
-// 4 application support: a system slows down, nobody notices because he does
-{const g=G[4]=stage(...SC[4]);box(g,12.4,8.2,.5,'#123d47',0,5.6,-2.4);const ch=(w,s)=>canvas(320,220,x=>{x.fillStyle=w?'#5a2a12':'#0a3138';x.fillRect(0,0,320,220);x.strokeStyle=x.fillStyle=w?'#ffb27a':MI;x.lineWidth=9;x.lineJoin='round';x.beginPath();for(let i=0;i<=10;i++)x.lineTo(20+i*28,w?60+i*i*1.25:120+Math.sin(i*1.3+s)*24);x.stroke();x.fillRect(20,188,w?90:280,12)});
- const bad=ch(1,0),scr=[];for(let i=0;i<6;i++){const m=new T.MeshBasicMaterial({map:ch(0,i*1.7)});m.ok=m.map;const o=new T.Mesh(new T.PlaneGeometry(3.5,2.9),m);o.position.set(-3.85+(i%3)*3.85,7.4-Math.floor(i/3)*3.5,-2.1);g.add(o);scr.push(m)}
- const us=[[-5,3.6],[-2.6,4.6]].map(([x,z],i)=>{const p=man(g,x,z,{...crew[i+2],lap:0});box(g,1.7,.14,.9,'#fff0dc',x,1.75,z+1);box(g,.12,1.5,.7,'#fff0dc',x,1,z+1);const l=box(g,.8,.5,.06,'#d5e6e6',x,2.1,z+1.1);l.rotation.x=.25;p.mood('joy');return p});
- const me=man(g,6,3,{lap:1,s:1.3}),l1=label(g,'Slowing down',CO),l2=label(g,'Fixed early',MI);l1.position.set(3.85,5.4,0);l2.position.copy(l1.position);
- A[4]=L=>{const w=L>.18&&L<.68;scr[5].map=w?bad:scr[5].ok;scr[5].color.setScalar(w?.8+.2*Math.sin(t*8):1);l1.pop(seg(L,.18,.22)*(1-seg(L,.66,.68)));l2.pop(seg(L,.7,.74));const m=me.go(6.4,4.4,3.9,.2,seg(L,.26,.42));
-  me.rotation.y=L<.2?-.4:mix(-2.4,Math.PI,seg(L,.36,.42));if(L>.42&&L<.7)me.pose(.6,2.1+Math.sin(t*14)*.22);if(L>.72){me.rotation.y=-.2;me.pose(.5,2.8)}me.mood(L>.7?'joy':'ok');us.forEach((p,i)=>{p.pose(1.25+Math.sin(t*13+i)*.12,1.25+Math.cos(t*12+i)*.12);p.hd.rotation.z=Math.sin(t*1.5+i)*.05})}}
-// 5 tickets: a leaning tower of 80 becomes four tidy stacks
-{const g=G[5]=stage(...SC[5]),N5=80,im=new T.InstancedMesh(new T.BoxGeometry(2.3,.11,1.6),new T.MeshLambertMaterial(),N5),o=new T.Object3D(),c1=C('#ff8d70'),c2=C(MI),cc=C('#fff');im.frustumCulled=false;g.add(im);im.setColorAt(0,c1);
- const from=[],to=[];for(let i=0;i<N5;i++){const h=N5-1-i,k=h/N5;from.push([-4+Math.sin(h*.13)*.9*k+(R()-.5)*.35,.32+h*.135,.4+(R()-.5)*.4,(R()-.5)*.7]);const s=i%4;to.push([3.2+(s%2)*2.6,.32+Math.floor(i/4)*.125,-.8+Math.floor(s/2)*2.1,0])}
- box(g,3.4,.16,1.7,'#fff0dc',-.1,1.75,2.2);for(const q of[-1.5,1.3])box(g,.14,1.5,1.4,'#fff0dc',q,1,2.2);const me=man(g,-.1,.7,{s:1.3}),st=new T.Group();me.aR.add(st);box(st,.3,.45,.3,'#c2465a',0,-1.1,.1);box(st,.55,.14,.4,'#fff0dc',0,-1.35,.1);
- const l1=label(g,'To do',CO),l2=label(g,'Done',MI);let sh=80;
- A[5]=(L,dt)=>{sh+=(S.left-sh)*(calm?1:1-Math.exp(-dt*7));const dn=80-sh;for(let i=0;i<N5;i++){const u=seg(dn*83/80-i,0,3),a=from[i],b=to[i],m=u*(1-u)*4;o.position.set(mix(a[0],b[0],u),mix(a[1],b[1],u)+m*1.6,mix(a[2],b[2],u)+m*1.8);o.rotation.set(m*.5,mix(a[3],0,u)+u*Math.PI*2,m*.4);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,cc.copy(c1).lerp(c2,u>.5?1:0))}im.instanceMatrix.needsUpdate=im.instanceColor.needsUpdate=true;
-  const w=L>.03&&sh>.5;me.pose(1.1,w?1.35+Math.abs(Math.sin(t*9))*.8:sh<1?2.8:1.2);me.hd.rotation.x=w?.18:0;me.mood(sh<1?'joy':'ok');l1.position.set(-4+Math.sin(sh*.13)*.9,.9+sh*.135,.4);l1.pop(sh>1?1:0);l2.position.set(4.5,1.2+dn/4*.125,1);l2.pop(dn>4?1:0)}}
-// 6 three jobs juggled in one month
-{const g=G[6]=stage(...SC[6]);box(g,11.4,8.2,.4,'#fffaf2',0,6.6,-2.4);box(g,11.4,1.3,.5,'#c2465a',0,10.4,-2.38);for(const q of[-4.6,4.6])box(g,.35,2.8,.35,'#12262c',q,1.5,-2.4);
- const h=new T.Mesh(new T.PlaneGeometry(9,1.1),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(990,121,x=>{x.fillStyle='#fff';x.font='600 74px '+DI;x.textAlign='center';x.textBaseline='middle';x.fillText('One month',495,64)})}));h.position.set(0,10.4,-2.1);g.add(h);
- const day=[];for(let i=0;i<30;i++){const m=glowM('#e3d6c8');box(g,1.45,1.05,.1,m,-4.2+(i%6)*1.68,8.9-Math.floor(i/6)*1.32,-2.15);day.push(m)}
- const it=[['UAT',MI],['User manual',CR],['Helpdesk','#ff9a7a']].map(([n,c],i)=>{const o=box(g,2.9,1.5,.5,c);const f=new T.Mesh(new T.PlaneGeometry(2.8,1.4),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(420,210,x=>{x.fillStyle='#04181d';x.font='600 68px '+UI;x.textAlign='center';x.textBaseline='middle';x.fillText(n,210,108,396)})}));f.position.z=.27;o.add(f);const l=label(g,'Done',MI);return{o,l}});
- const X=[-4.3,0,4.3],Z=[2.2,4.6,2.2];X.forEach((x,i)=>box(g,3.3,.7,1.6,'#58a0a8',x,.6,Z[i]));const me=man(g,0,1.4,{s:1.35});let ph=0;
- A[6]=(L,dt)=>{ph+=calm?0:dt*.42;const end=i=>seg(L,.76+i*.05,.86+i*.05);
-  it.forEach(({o,l},i)=>{const p=(ph+i/3)%1,u=p/.72,fly=p<.72,w=(p-.72)/.28,e=end(i),x=fly?mix(2,-2,u):mix(-2,2,w),y=fly?3.6+u*(1-u)*4*5.4:3.6-Math.sin(w*Math.PI)*.5;o.position.set(mix(x,X[i],e),mix(y,1.72,e)+Math.sin(e*Math.PI)*1.5,mix(fly?2.5:2.9,Z[i],e));o.rotation.z=(fly?(u-.5)*.5:0)*(1-e);l.position.set(X[i],2.6,Z[i]);l.pop(seg(L,.87+i*.04,.9+i*.04))});
-  day.forEach((m,i)=>m.color.set(L*1.28*30>i+1?'#58c9a4':'#e3d6c8'));const w=ph*Math.PI*6,f=end(2);me.pose(mix(1.45+Math.sin(w)*.35,2.8,f),mix(1.45-Math.sin(w)*.35,2.8,f));me.hd.rotation.x=-.22*(1-f);me.position.y=.25+(f>.9?Math.abs(Math.sin(t*5))*.2:0);me.mood(L>.8?'joy':'ok')}}
-// 7 the invoice with one zero too many
-{const g=G[7]=stage(...SC[7]);box(g,10.4,5.4,.3,'#fffaf2',0,6.6,-1.6);box(g,10.4,1.1,.34,'#c2465a',0,8.8,-1.58);for(const q of[-4.4,4.4])box(g,.3,4,.3,'#12262c',q,2.1,-1.7);
- const txt=(s,w,h,px,col,x,y,z,al='left',f=UI)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(Math.round(w*110),Math.round(h*110),(c,W,H)=>{c.fillStyle=col;c.font=`600 ${px}px ${f}`;c.textAlign=al;c.textBaseline='middle';c.fillText(s,al=='left'?4:W/2,H/2,W-8)})}));m.position.set(x,y,z);g.add(m);return m};
- txt('Invoice 1024',8,1,74,'#fff',-.8,8.8,-1.4,'left',DI);txt('Total to pay',8,.9,62,'#4a5a5e',-.8,7.6,-1.43);
- const oth=[[-2.8,'Rp750.000'],[2.8,'Rp2.400.000']].map(([x,s],i)=>{box(g,4.9,2.1,.2,'#fffaf2',x,11,-2);box(g,4.9,.35,.24,'#58a0a8',x,12,-2);txt('Invoice '+(1023+i*2),4,.6,46,'#4a5a5e',x-.2,11.45,-1.87);txt(s,4.4,.9,64,'#12262c',x,10.7,-1.87,'left',DI)});
- // glyphs move together when the extra zero leaves
- const c=document.createElement('canvas').getContext('2d');c.font='600 100px '+DI;const str='Rp10.000.000',X=4,wd=[...str].map(q=>c.measureText(q).width/100),tot=wd.reduce((a,b)=>a+b),fs=9.2/tot,gl_=[];let x0=-4.6,x1=-4.6;
- [...str].forEach((q,i)=>{const w=wd[i]*fs;const m=new T.Mesh(new T.PlaneGeometry(fs*1.3,fs*1.5),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(208,240,z=>{z.fillStyle='#fff';z.font='600 160px '+DI;z.textAlign='center';z.textBaseline='middle';z.fillText(q,104,125)})}));g.add(m);gl_.push({m,a:x0+w/2,b:x1+w/2,x:i==X-1+0&&0});x0+=w;if(i!=3)x1+=w});const ex=gl_[3];
- const ring=new T.Mesh(new T.TorusGeometry(.78,.09,10,40),glowM('#ff3d2a'));g.add(ring);
- const bar=new T.Group();bar.position.set(-5,1.7,1.6);g.add(bar);for(let i=0;i<10;i++)box(bar,1,.34,.22,i%2?'#fff':'#e8402e',.5+i,0,0);box(g,.6,1.7,.6,'#12262c',-5.2,1.1,1.6);const bl=glowM(CO);box(g,.4,.4,.4,bl,-5.2,2.2,1.6);
- for(let i=0;i<3;i++)box(g,1.9,.45*(i+1),.6,'#58a0a8',ex.a-.2,.25+.225*(i+1),2.1-i*.6);
- const me=man(g,-3.4,4,{lap:1,s:1.3}),cu=man(g,3.8,3.8,{...crew[2],s:1.25});
- const no=label(g,'No approval yet',CO,'#04181d',1.25),ck=label(g,'Check it first',CO,'#04181d',1.25),ap=label(g,'Approved',MI,'#04181d',1.25),ez=label(g,'One zero too many',CO,'#04181d',1.25),hp=label(g,'That is 10x too much!',CR,'#04181d',1.1),ty=label(g,'Much better!',MI,'#04181d',1.1),un=label(g,'Not touched',CR,'#04181d',1);
- no.position.set(-2.6,2.5,2);ck.position.copy(no.position);ap.position.copy(no.position);ez.position.set(0,6.9,0);hp.position.set(3,4.2,4);ty.position.copy(hp.position);un.position.set(0,12.4,-1.5);const v=[0,0,0];
- A[7]=(L,dt)=>{for(let i=0;i<3;i++){const to=S.q>i?1:0;v[i]=calm?to:v[i]+Math.max(-dt*3,Math.min(dt/(i==2?2.4:.9),to-v[i]))}const[a,b,f]=v,bk=Math.max(0,1-(performance.now()-(S.bt||-9e9))/1700),bs=bk>0?Math.min(1,(1-bk)*9):0;
-  bar.rotation.z=seg(a,0,1)*1.85+Math.sin(bk*40)*.05*bk;bl.color.set(a>.5?MI:CO);no.pop(S.bk==0?bs*Math.min(1,bk*6):0);ck.pop(S.bk==1?bs*Math.min(1,bk*6):0);ap.pop(S.q==1&&!bk?seg(a,.4,.8):0);
-  const pull=seg(f,.32,.48),fall=cl(f,.45,.8),cls=seg(f,.6,.82);
-  gl_.forEach((q,i)=>{if(q===ex)return;q.m.position.set(mix(q.a,q.b,cls),5.8,-1.42);q.m.material.color.set(f>.85?'#0f7a5a':'#12262c')});
-  ex.m.material.color.set(b>.4?'#ff3d2a':'#12262c');ex.m.position.set(ex.a+fall*2.6,5.8-fall*fall*4.75,-1.4+pull*3.2);ex.m.rotation.z=fall*1.5;ex.m.scale.setScalar(1+(b>.4&&f<.3?.08*Math.sin(t*7):0));ring.visible=b>.3&&f<.3;ring.position.set(ex.a,5.8,-1.35);ring.scale.setScalar(mix(2.2,1.02,seg(b,.3,.8))*fs*.9);
-  ez.position.x=ex.a+1.4;ez.pop(seg(b,.6,.9)*(1-seg(f,.25,.35)));hp.pop(1-seg(f,.7,.78));ty.pop(seg(f,.84,.95));un.pop(seg(f,.84,.95));
-  const w1=seg(a,.2,1)*.0,w2=seg(f,0,.28);me.go(-3.4,4,ex.a-.2,.9,w2);me.position.y=.25+1.35*seg(f,.14,.28);me.rotation.y=f>.85?.2:mix(.9+w1,Math.PI-.1,Math.max(seg(b,0,.4)*.85,w2));if(w2>=1)me.pose(.5,f<.5?2.9:f>.85?2.8+Math.sin(t*7)*.2:1);else if(!S.q)me.pose(.5,bk?2.2:0);me.mood(f>.85?'joy':'ok');
-  const hap=f>.8;cu.mood(hap?'joy':'sad');cu.rotation.y=-.3;cu.pose(hap?2.8:2.3+Math.sin(t*9)*.2,hap?2.8:2.3-Math.sin(t*9)*.2);cu.position.y=.25+(hap?Math.abs(Math.sin(t*5))*.25:0)}}
-// 8 everyone he helped, at sunrise
-{const g=G[8]=stage(...SC[8],8),ps=[man(g,-5,-.4,crew[0]),man(g,-2.6,.2,crew[1]),man(g,0,1.4,{lap:1,s:1.45}),man(g,2.6,.2,crew[2]),man(g,5,-.4,crew[3])];ps.forEach(p=>p.mood('joy'));A[8]=()=>ps.forEach((p,i)=>{p.pose(i==2?.5:.1,2.75+Math.sin(t*6+i)*.25);p.position.y=.25+Math.abs(Math.sin(t*2.5+i*1.1))*.16})}
-// 9 rooftop, watching the sun come up
-{const g=G[9]=new T.Group();g.position.set(SC[9][0],0,SC[9][1]);sc.add(g);box(g,13,29,11,'#c97a66',0,14.5,0);for(let i=0;i<5;i++)for(let j=0;j<7;j++)box(g,1.3,1.8,.1,'#7c4a52',-4.8+i*2.4,26-j*3.6,5.5);box(g,13.6,.7,.6,'#ffd9bd',0,29.3,-5.3);for(const s of[-1,1])box(g,.6,.7,11,'#ffd9bd',s*6.5,29.3,0);const me=man(g,-1.9,-3.2,{s:1.5});me.position.y=28.55;me.rotation.y=Math.PI-.35;box(g,3.6,.9,1.1,'#fff0dc',-1.9,29.45,-3.1);box(g,1,.07,.7,'#d5e6e6',-.7,29.95,-3.1);box(g,1,.65,.06,'#d5e6e6',-.7,30.25,-3.45);
- for(const[x,z,h]of[[4.9,-3.6,1.5],[5.4,-1.6,1],[-5.2,-3.7,1.2]]){box(g,1,.8,1,'#8c2f45',x,29.4,z);box(g,.9,h,.9,'#2f8f6d',x,29.8+h/2,z);box(g,.6,h*.7,.6,'#43b387',x+.15,29.8+h*1.1,z)}
- box(g,1.5,.12,1.2,'#58a0a8',1.7,30,-2.4);box(g,.16,1,.16,'#58a0a8',1.7,29.5,-2.4);box(g,.32,.36,.32,CO,1.5,30.24,-2.4);
- const pts=[];for(const x of[-6,6])box(g,.14,5.4,.14,'#7c4a52',x,31.7,-4.6);for(let i=0;i<=14;i++){const u=i/14,x=-6+u*12,y=34.3-Math.sin(u*Math.PI)*1.3;pts.push(V(x,y,-4.6));if(i%2)box(g,.24,.3,.24,glowM('#fff3c4'),x,y-.2,-4.6)}g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:'#7c4a52'})));
- A[9]=()=>{me.pose(.35,.35,-1.45,-1.45);me.hd.rotation.y=Math.sin(t*.6)*.3}}
-}
-const NOW={2:[[0,'Testing the lift'],[.27,'It gets stuck. Where is the problem?'],[.46,'Bug found. Going up to repair it'],[.82,'Fixed, tested again, safe to open']],3:[[0,'Three people are stuck'],[.21,'First one is back in'],[.48,'Error solved'],[.75,'Everyone can work again']],4:[[0,'Everything runs normally'],[.18,'One system starts to slow down'],[.42,'Finding the cause early'],[.7,'Fixed before anyone noticed']],6:[[0,'Three jobs land in the same month'],[.3,'Keeping all of them moving'],[.8,'All three done']]};
-const PLAY=[0,5,11,11,9,9,10,15];// seconds each story takes once the camera arrives
-const nowE={};for(const i in NOW)nowE[i]=document.querySelectorAll('[data-s]')[i].querySelector('.now');
-// camera: fit each scene into the space the text panel leaves free
-const FIT=[0,[13,12,5.6,.05,.1],[12.5,15.8,7.6,.1,.1],[15.5,8.6,3.9,-.05,.16],[13.5,10.4,5,.1,.12],[13,12.6,6,-.1,.16],[12.5,12.6,5.9,.06,.1],[12,13.4,6.5,-.06,.08],[12.5,6.5,2.8,0,.07],[11,7.6,31.6,.04,.07]];
-let cp1,cp2,off=[];
-const cams=()=>{const a=[V(0,6,64)],b=[V(0,8.5,0)],tan=Math.tan(cam.fov*Math.PI/360)*2;off=[[0,port?H*.13:0]];
- document.querySelectorAll('[data-s]').forEach((e,i)=>{if(!i)return;const p=e.querySelector('.p'),pr=p.getBoundingClientRect(),ph=Math.min(p.offsetHeight,H*.72);let fw,fh,ox,oy;
-  if(port){fw=W*.96;fh=Math.max(H*.26,H-ph-16-54);ox=0;oy=H/2-(54+fh/2)}else{fw=W-pr.right-24;fh=H-70;ox=-(pr.right+fw/2+6-W/2);oy=-18}
-  const[w,h,y,dx,dy]=FIT[i],D=Math.max(w*H/(fw*tan),h*H/(fh*tan))*1.04+2,d=V(dx,dy,1).normalize(),c=V(SC[i][0],y,SC[i][1]);a.push(c.clone().addScaledVector(d,D));b.push(c);off.push([ox,oy])});
- cp1=new T.CatmullRomCurve3(a,false,'centripetal');cp2=new T.CatmullRomCurve3(b,false,'centripetal')};
-const hk=[[0,'#0e5a63','#031419'],[2.5,'#1a6a78','#052029'],[5,'#a8546a','#0c3548'],[7.2,'#f0785f','#1d5670'],[8,'#ff9d78','#3a8fae'],[9,'#ffc19a','#4fb0cf']].map(a=>[a[0],C(a[1]),C(a[2])]);
-let W,H,port,dpr=Math.min(devicePixelRatio||1,1.75);
-const size=()=>{W=innerWidth;H=innerHeight;port=W<761;gl.setPixelRatio(dpr);gl.setSize(W,H,false);cam.aspect=W/H;cam.fov=port?62:50;U.px.value=H*dpr/(2*Math.tan(cam.fov*Math.PI/360));const a=Math.min(1,W/H/1.45);sign.scale.setScalar(Math.max(.62,a));sign.position.set(0,port?18:15,0);sign.position.y=signY=14*sign.scale.x+(port?6:0);mir.scale.set(sign.scale.x,-sign.scale.x,sign.scale.x);mir.position.set(0,-sign.position.y,0);const hm=G[0].me;port?hm.position.set(4.6,0,20):hm.position.set(Math.min(11,W/H*6.6),0,44);cams();S.dirty=1};
-addEventListener('resize',size);const pro=new ResizeObserver(()=>{if(cp1){cams();S.dirty=1}});document.querySelectorAll('.p').forEach(e=>pro.observe(e));
-const m2={x:0,y:0},ms={x:0,y:0};
-addEventListener('pointermove',e=>{m2.x=e.clientX/W-.5;m2.y=e.clientY/H-.5});
-const ray=new T.Raycaster(),pl=new T.Plane(V(0,1,0),0);
-addEventListener('click',e=>{if(e.target.closest('.p,nav,button,a')&&!e.target.closest('header'))return;if(e.target.closest('button,a'))return;ray.setFromCamera({x:e.clientX/W*2-1,y:1-e.clientY/H*2},cam);const h=V(0,0,0);if(!ray.ray.intersectPlane(pl,h)||h.distanceTo(cam.position)>260)h.copy(cam.position).addScaledVector(ray.ray.direction,70);U.pul.value.set(h.x,h.z,0,1)});
-let s=S.p,last=0,slow=0,fr=0;const Ls=SC.map((_,i)=>S.L[i]||0);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('graphics reset, '+gpu())});
-function draw(dt){
- t+=calm?0:dt;s+=(S.p-s)*(calm?1:1-Math.exp(-dt*4.5));if(Math.abs(S.p-s)<.0005)s=S.p;
- if(!S.power&&S.p>.3)power(1);
- if(S.flip){S.flip=0;if(S.power)wv=-6}
- if(S.power){if(s>.6&&wv<60)wv=60;wv=calm?400:Math.min(400,wv+dt*(34+Math.max(0,wv)*.55))}else wv=Math.max(-14,Math.min(wv,170)-dt*150);
- U.t.value=t;U.wave.value=wv;U.day.value=cl(s,4.6,8.3);hemi.intensity=.78+U.day.value*.2;
- const p=U.pul.value;if(p.w>0){p.z+=dt*55;p.w=Math.max(0,1-p.z/130)}
- let i=0;while(i<hk.length-2&&s>hk[i+1][0])i++;const q=cl(s,hk[i][0],hk[i+1][0]);U.hor.value.copy(hk[i][1]).lerp(hk[i+1][1],q);U.top.value.copy(hk[i][2]).lerp(hk[i+1][2],q);
- const u=s/(SC.length-1);cam.position.copy(cp1.getPoint(u));const l=cp2.getPoint(u);
- ms.x+=(m2.x-ms.x)*Math.min(1,dt*3);ms.y+=(m2.y-ms.y)*Math.min(1,dt*3);if(!calm){cam.position.x+=ms.x*2+Math.sin(t*.25)*.25;cam.position.y=Math.max(2,cam.position.y-ms.y*1.3)}
- cam.lookAt(l);U.cam.value.copy(cam.position);
-{const i=Math.min(off.length-2,Math.floor(s)),k=seg(s-i,0,1),a=off[i],b=off[i+1];cam.setViewOffset(W,H,mix(a[0],b[0],k),mix(a[1],b[1],k),W,H)}
- G.forEach((g,i)=>{if(calm||!PLAY[i])Ls[i]=S.L[i]||0;else if(Math.abs(s-i)>.98)Ls[i]=0;else if(Math.abs(s-i)<.3)Ls[i]=Math.min(1,Ls[i]+dt/PLAY[i]);g.visible=Math.abs(s-i)<(i==9?1.5:.97);if(g.visible)A[i](Ls[i],dt)});
- if(!calm){tickets(Ls[5]);invoice(Ls[7])}
- for(const i in nowE){const m=NOW[i].filter(q=>Ls[i]>=q[0]).pop()||NOW[i][0];if(nowE[i].textContent!==m[1])nowE[i].textContent=m[1]}
- const lit=cl(wv,0,14)*(wv<26?(Math.sin(wv*5)>-.2?1:.25):1);sign.visible=mir.visible=s<.97;{const u=46*seg(s,.3,.95);sign.position.y=signY+u;mir.position.y=-signY-u}
- for(const m of lay){const d=m.userData,front=d===1;m.material.color.setRGB(...(front?[.12+.88*lit,.2+.42*lit+.05,.24+.2*lit]:[.05+.5*lit*(.35+d*.5),.1+.08*lit*d,.12+.05*lit]))}
- gl.render(sc,cam)}
-function loop(n){if(S.dead)return;requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||.016);const raw=n-last;last=n;if(calm&&fr>5&&!S.dirty)return;S.dirty=0;try{draw(dt);if(fr==2){if(blank()){fail('black picture, '+gpu());return}cv.className='on';$('ld').textContent=''}}catch(e){fail(e.message);return}
- fr++;if(fr>30&&raw<200){slow+=raw>26?1:-.5;slow=Math.max(0,slow);if(slow>30&&dpr>.8){dpr=Math.max(.8,dpr*.8);slow=0;size()}}}
-let went=0;const go=()=>{if(went++)return;setTimeout(()=>{try{mk();story();size();S.auto=!calm;requestAnimationFrame(loop)}catch(e){fail(e.message)}},30)};
-Promise.race([Promise.all([document.fonts.load('900 100px Unbounded','IDZHAR'),document.fonts.load('600 100px Unbounded','Rp1'),document.fonts.load('600 60px Figtree','Ab')]),new Promise(r=>setTimeout(r,2500))]).then(go,go);
-}
-const none=()=>{$('pw').hidden=true;$('ld').textContent='The 3D city could not load. You can still read everything.'};
-if(self.THREE)scene();else{const e=document.createElement('script');e.src='https://unpkg.com/three@0.147.0/build/three.min.js';e.onload=scene;e.onerror=none;document.head.append(e)}
-}</script></body></html>
+</body>
+</html>
